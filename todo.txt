@@ -18,10 +18,12 @@ extra setting: custom music?
 is it ok for the pomodoro timer to be mixels
 
 fish adjustment -- make them slow down near the walls of the tank 
+fish spawning comes from Globals.inventory_fish, make seperate list for enabled fish? dict? 
 
 additional sprites for fish that need them
 	seaweed, horseshoe crab
 	manta ray if you have enough time (prob not)
+	
 
 audio
 beep when pomodoro timer reaches 5 secs

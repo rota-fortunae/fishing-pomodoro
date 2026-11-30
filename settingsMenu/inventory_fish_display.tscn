@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://fw0urmphhqob"]
+
+[ext_resource type="Texture2D" uid="uid://duhb2cxpdwpv" path="res://art/fish_book_frame.png" id="1_ajynq"]
+[ext_resource type="Texture2D" uid="uid://cnkascgjnufrr" path="res://art/fish/sockeye_salmon.png" id="2_bf1wy"]
+[ext_resource type="Script" uid="uid://yqd6cq81s682" path="res://settingsMenu/inventory_fish_display.gd" id="2_r1egb"]
+[ext_resource type="Texture2D" uid="uid://dbfhymm8bwpia" path="res://art/highlight_rect.png" id="3_r1egb"]
+[ext_resource type="FontFile" uid="uid://cs8us738dhk7f" path="res://art/TinyUnicode.ttf" id="4_nqlgl"]
+[ext_resource type="Texture2D" uid="uid://c3nxwfsio0fhw" path="res://art/small_x.png" id="6_r1egb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6tsua"]
+line_spacing = 2.0
+font = ExtResource("4_nqlgl")
+font_color = Color(0.18039216, 0.14509805, 0.3372549, 1)
+
+[node name="InventoryFishDisplay" type="TextureRect" unique_id=453920416]
+texture = ExtResource("1_ajynq")
+script = ExtResource("2_r1egb")
+
+[node name="FishSprite" type="Sprite2D" parent="." unique_id=222630736]
+texture = ExtResource("2_bf1wy")
+centered = false
+region_rect = Rect2(24, 0, 16, 16)
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1335502242]
+modulate = Color(1, 1, 1, 0.7411765)
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+toggle_mode = true
+texture_pressed = ExtResource("3_r1egb")
+texture_hover = ExtResource("3_r1egb")
+
+[node name="Label" type="Label" parent="." unique_id=2034218151]
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 0
+offset_top = 1.0
+offset_right = 16.0
+offset_bottom = 17.0
+text = "100"
+label_settings = SubResource("LabelSettings_6tsua")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=832194165]
+visible = false
+custom_maximum_size = Vector2(5, 5)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 6.0
+offset_bottom = 6.0
+texture = ExtResource("6_r1egb")
+stretch_mode = 2

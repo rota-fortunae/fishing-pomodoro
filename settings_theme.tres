@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://bhgq7kgqqt8ho"]
+
+[ext_resource type="FontFile" uid="uid://cs8us738dhk7f" path="res://art/TinyUnicode.ttf" id="1_4pwcn"]
+
+[resource]
+default_font = ExtResource("1_4pwcn")
+CheckBox/colors/font_color = Color(0, 0, 0, 1)
+CheckBox/colors/font_focus_color = Color(0, 0, 0, 1)

@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://d02gq4tn3n3b8"
+path="res://.godot/imported/temp_note_bitmap.png-eda3e0c577409b8531b87da4b754e964.res"
+
+[deps]
+
+source_file="res://art/temp_note_bitmap.png"
+dest_files=["res://.godot/imported/temp_note_bitmap.png-eda3e0c577409b8531b87da4b754e964.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

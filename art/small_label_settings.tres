@@ -4,5 +4,6 @@
 
 [resource]
 font = ExtResource("1_ongga")
+font_size = 8
 outline_size = 5
 outline_color = Color(1, 0.32941177, 0.4392157, 1)

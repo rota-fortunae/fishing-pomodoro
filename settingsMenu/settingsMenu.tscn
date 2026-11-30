@@ -2,11 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dd58haq2rgifs" path="res://settingsMenu/settings_menu.gd" id="1_d4mmu"]
 [ext_resource type="Texture2D" uid="uid://geu6ohyhl8w3" path="res://art/menu.png" id="1_qfv5y"]
-[ext_resource type="Texture2D" uid="uid://cnkascgjnufrr" path="res://art/fish/sockeye_salmon.png" id="2_mr31o"]
-[ext_resource type="Texture2D" uid="uid://duhb2cxpdwpv" path="res://art/fish_book_frame.png" id="3_6tsua"]
-[ext_resource type="Texture2D" uid="uid://b68o268yrql63" path="res://art/fish/sunfish.png" id="3_7hdjn"]
-[ext_resource type="Texture2D" uid="uid://dbfhymm8bwpia" path="res://art/highlight_rect.png" id="5_6tsua"]
+[ext_resource type="PackedScene" uid="uid://fw0urmphhqob" path="res://settingsMenu/inventory_fish_display.tscn" id="3_8vepe"]
+[ext_resource type="LabelSettings" uid="uid://bnnc7o5xr5ckx" path="res://settings_label.tres" id="4_5kigb"]
+[ext_resource type="Theme" uid="uid://bhgq7kgqqt8ho" path="res://settings_theme.tres" id="5_5kigb"]
+[ext_resource type="Texture2D" uid="uid://bwu2risqbvvov" path="res://art/temp_note_shadow.png" id="5_7hdjn"]
+[ext_resource type="ButtonGroup" uid="uid://xlmkaxlt06o8" path="res://menu_button_group.tres" id="5_d4mmu"]
 [ext_resource type="Texture2D" uid="uid://cxn8f3v6u8kxn" path="res://art/right_arrow.png" id="6_6tsua"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_7hdjn"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_d4mmu"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_ip871"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_hxrmi"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_xs4pv"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_7nm3m"]
 
 [node name="SettingsMenu" type="Control" unique_id=830095350]
 layout_mode = 3
@@ -23,123 +36,87 @@ offset_right = 118.0
 offset_bottom = 106.0
 texture = ExtResource("1_qfv5y")
 
-[node name="GridContainer" type="GridContainer" parent="." unique_id=43505478]
-layout_mode = 0
-offset_left = 16.0
+[node name="Fish" type="Control" parent="." unique_id=514652738]
+visible = false
+anchors_preset = 0
+offset_left = 36.0
 offset_top = 12.0
-offset_right = 56.0
-offset_bottom = 65.0
+offset_right = 36.0
+offset_bottom = 28.0
+
+[node name="GridContainer" type="GridContainer" parent="Fish" unique_id=43505478]
+layout_mode = 0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 53.0
 columns = 4
 
-[node name="InventoryFishDisplay" type="TextureRect" parent="GridContainer" unique_id=224809813]
+[node name="InventoryFishDisplay" parent="Fish/GridContainer" unique_id=453920416 instance=ExtResource("3_8vepe")]
 layout_mode = 2
-texture = ExtResource("3_6tsua")
+stretch_mode = 2
+fish_number = "2"
 
-[node name="FishSprite" type="Sprite2D" parent="GridContainer/InventoryFishDisplay" unique_id=370003137]
-texture = ExtResource("2_mr31o")
-centered = false
-region_enabled = true
-region_rect = Rect2(24, 0, 16, 16)
-
-[node name="Highlight" type="TextureRect" parent="GridContainer/InventoryFishDisplay" unique_id=1187593187]
-visible = false
-modulate = Color(1, 1, 1, 0.52156866)
-custom_minimum_size = Vector2(16, 16)
-custom_maximum_size = Vector2(16, 16)
-layout_mode = 0
+[node name="Shop" type="Control" parent="." unique_id=1008674396]
+anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("5_6tsua")
 
-[node name="InventoryFishDisplay5" type="TextureRect" parent="GridContainer" unique_id=1645188477]
-layout_mode = 2
-texture = ExtResource("3_6tsua")
-
-[node name="FishSprite" type="Sprite2D" parent="GridContainer/InventoryFishDisplay5" unique_id=2001620634]
-texture = ExtResource("2_mr31o")
-centered = false
-region_enabled = true
-region_rect = Rect2(24, 0, 16, 16)
-
-[node name="Highlight" type="TextureRect" parent="GridContainer/InventoryFishDisplay5" unique_id=1987455106]
-visible = false
-modulate = Color(1, 1, 1, 0.52156866)
-custom_minimum_size = Vector2(16, 16)
-custom_maximum_size = Vector2(16, 16)
-layout_mode = 0
+[node name="Settings" type="Control" parent="." unique_id=368662020]
+anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("5_6tsua")
 
-[node name="InventoryFishDisplay4" type="TextureRect" parent="GridContainer" unique_id=2068158]
-layout_mode = 2
-texture = ExtResource("3_6tsua")
-
-[node name="FishSprite" type="Sprite2D" parent="GridContainer/InventoryFishDisplay4" unique_id=1638760953]
-texture = ExtResource("2_mr31o")
-centered = false
-region_enabled = true
-region_rect = Rect2(24, 0, 16, 16)
-
-[node name="Highlight" type="TextureRect" parent="GridContainer/InventoryFishDisplay4" unique_id=2114427323]
-visible = false
-modulate = Color(1, 1, 1, 0.52156866)
-custom_minimum_size = Vector2(16, 16)
-custom_maximum_size = Vector2(16, 16)
+[node name="ScrollContainer" type="ScrollContainer" parent="Settings" unique_id=618673724]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("5_6tsua")
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 106.0
+offset_bottom = 103.0
 
-[node name="InventoryFishDisplay3" type="TextureRect" parent="GridContainer" unique_id=1804949105]
+[node name="Container" type="Control" parent="Settings/ScrollContainer" unique_id=1732969864]
 layout_mode = 2
-texture = ExtResource("3_6tsua")
 
-[node name="FishSprite" type="Sprite2D" parent="GridContainer/InventoryFishDisplay3" unique_id=286407698]
-texture = ExtResource("2_mr31o")
-centered = false
-region_enabled = true
-region_rect = Rect2(24, 0, 16, 16)
-
-[node name="Highlight" type="TextureRect" parent="GridContainer/InventoryFishDisplay3" unique_id=415199934]
-visible = false
-modulate = Color(1, 1, 1, 0.52156866)
-custom_minimum_size = Vector2(16, 16)
-custom_maximum_size = Vector2(16, 16)
+[node name="Label" type="Label" parent="Settings/ScrollContainer/Container" unique_id=1212928109]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("5_6tsua")
+offset_left = 15.0
+offset_top = 4.0
+offset_right = 76.0
+offset_bottom = 27.0
+text = "master audio "
+label_settings = ExtResource("4_5kigb")
 
-[node name="InventoryFishDisplay2" type="TextureRect" parent="GridContainer" unique_id=862346330]
-layout_mode = 2
-texture = ExtResource("3_6tsua")
-
-[node name="FishSprite" type="Sprite2D" parent="GridContainer/InventoryFishDisplay2" unique_id=882766811]
-texture = ExtResource("2_mr31o")
-centered = false
-region_enabled = true
-region_rect = Rect2(24, 0, 16, 16)
-
-[node name="Highlight" type="TextureRect" parent="GridContainer/InventoryFishDisplay2" unique_id=1265479342]
-visible = false
-modulate = Color(1, 1, 1, 0.52156866)
-custom_minimum_size = Vector2(16, 16)
-custom_maximum_size = Vector2(16, 16)
+[node name="HSlider" type="HSlider" parent="Settings/ScrollContainer/Container/Label" unique_id=589794669]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("5_6tsua")
+offset_top = 10.0
+offset_right = 81.0
+offset_bottom = 26.0
 
-[node name="ReferenceRect2" type="TextureRect" parent="GridContainer" unique_id=1614808531]
-layout_mode = 2
-texture = ExtResource("3_6tsua")
+[node name="CheckBox" type="CheckBox" parent="Settings/ScrollContainer/Container" unique_id=247977679]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 19.0
+offset_right = 82.0
+offset_bottom = 43.0
+theme = ExtResource("5_5kigb")
+text = "sfx"
 
-[node name="Sprite2D" type="Sprite2D" parent="GridContainer/ReferenceRect2" unique_id=583857267]
-texture = ExtResource("3_7hdjn")
-centered = false
-region_enabled = true
-region_rect = Rect2(40, 32, 16, 16)
+[node name="CheckBox2" type="CheckBox" parent="Settings/ScrollContainer/Container" unique_id=888140139]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 28.0
+offset_right = 64.0
+offset_bottom = 52.0
+theme = ExtResource("5_5kigb")
+text = "music"
+
+[node name="CheckBox3" type="CheckBox" parent="Settings/ScrollContainer/Container" unique_id=784635325]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 37.0
+offset_right = 104.0
+offset_bottom = 61.0
+theme = ExtResource("5_5kigb")
+text = "always on top"
 
 [node name="Exit" type="TextureButton" parent="." unique_id=2028620826]
 layout_mode = 0
@@ -149,4 +126,49 @@ offset_right = 138.0
 offset_bottom = 125.0
 texture_normal = ExtResource("6_6tsua")
 
+[node name="FishTab" type="TextureButton" parent="." unique_id=944884785]
+modulate = Color(1, 1, 1, 0.62352943)
+custom_maximum_size = Vector2(6, 13)
+layout_mode = 0
+offset_left = 104.0
+offset_top = 16.0
+offset_right = 144.0
+offset_bottom = 56.0
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("5_d4mmu")
+texture_normal = ExtResource("5_7hdjn")
+texture_pressed = SubResource("ImageTexture_7hdjn")
+texture_hover = SubResource("ImageTexture_d4mmu")
+
+[node name="ShopTab" type="TextureButton" parent="." unique_id=612466587]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 0
+offset_left = 105.0
+offset_top = 31.0
+offset_right = 111.0
+offset_bottom = 44.0
+toggle_mode = true
+button_group = ExtResource("5_d4mmu")
+texture_normal = ExtResource("5_7hdjn")
+texture_pressed = SubResource("ImageTexture_ip871")
+texture_hover = SubResource("ImageTexture_hxrmi")
+
+[node name="SettingsTab" type="TextureButton" parent="." unique_id=164535025]
+modulate = Color(1, 1, 1, 0.67058825)
+custom_maximum_size = Vector2(6, 13)
+layout_mode = 0
+offset_left = 106.0
+offset_top = 48.0
+offset_right = 146.0
+offset_bottom = 88.0
+toggle_mode = true
+button_group = ExtResource("5_d4mmu")
+texture_normal = ExtResource("5_7hdjn")
+texture_pressed = SubResource("ImageTexture_xs4pv")
+texture_hover = SubResource("ImageTexture_7nm3m")
+
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="FishTab" to="." method="_on_fish_tab_pressed"]
+[connection signal="pressed" from="ShopTab" to="." method="_on_shop_tab_pressed"]
+[connection signal="pressed" from="SettingsTab" to="." method="_on_settings_tab_pressed"]

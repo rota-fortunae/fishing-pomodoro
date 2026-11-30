@@ -10,7 +10,7 @@ extends Node2D
 @onready var timer_settings = {"study": 25, "short_break": 5, "long_break":15}
 @onready var window_size: Vector2i = Vector2i(640, 640)
 @onready var fishing_streak = 0
-@onready var fish_speed = 100
+@onready var fish_speed = 50
 
 const POMODORO_SCENE = preload("res://pomodoro/pomodoro_timer.tscn")
 var pomodoro_timer :Control
@@ -126,6 +126,7 @@ func caught_fish(fish: String, new_fish: bool):
 
 func switch_to_aquarium(PomodoroTimer: Control):
 	print("aquariuming")
+	settings_menu.visible = false
 	get_tree().change_scene_to_file("res://aquarium/Aquarium.tscn")
 	
 
