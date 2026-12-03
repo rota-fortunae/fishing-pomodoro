@@ -2,16 +2,20 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$Fish/GridContainer.add_child(load("res://settingsMenu/inventory_fish_display.tscn").instantiate())
-	$Fish/GridContainer.add_child(load("res://settingsMenu/inventory_fish_display.tscn").instantiate())
-	$Fish/GridContainer.add_child(load("res://settingsMenu/inventory_fish_display.tscn").instantiate())
-	$Fish/GridContainer.add_child(load("res://settingsMenu/inventory_fish_display.tscn").instantiate())
-	$Fish/GridContainer.add_child(load("res://settingsMenu/inventory_fish_display.tscn").instantiate())
-	$Fish/GridContainer.add_child(load("res://settingsMenu/inventory_fish_display.tscn").instantiate())
-
+	fill_fish()
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
+func fill_fish():
+	var fish_list = Globals.inventory_fish
+	for fish_name in fish_list.keys():
+		var fish = load("res://settingsMenu/inventory_fish_display.tscn").instantiate()
+		fish.fish_name = fish_name
+		fish.fish_number = fish_list[fish_name].reduce(func(accum, number): return accum + number, 0)
+		
+		$Fish/GridContainer.add_child(fish)
 
 func _on_exit_pressed() -> void:
 	self.visible = false

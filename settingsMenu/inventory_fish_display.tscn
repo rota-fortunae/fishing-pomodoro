@@ -46,10 +46,12 @@ vertical_alignment = 2
 [node name="TextureRect" type="TextureRect" parent="." unique_id=832194165]
 visible = false
 custom_maximum_size = Vector2(5, 5)
+clip_contents = true
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
 offset_right = 6.0
 offset_bottom = 6.0
+mouse_filter = 2
 texture = ExtResource("6_r1egb")
 stretch_mode = 2

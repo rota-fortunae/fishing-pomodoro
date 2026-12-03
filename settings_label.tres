@@ -4,4 +4,4 @@
 
 [resource]
 font = ExtResource("1_ua10h")
-font_color = Color(0, 0, 0, 1)
+font_color = Color(0.59607846, 0.34509805, 0.40784314, 1)
