@@ -7,6 +7,10 @@
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hxrmi"]
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j343n"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_q6obk"]
+
 [node name="Aquarium" type="Control" unique_id=248952296]
 layout_mode = 3
 anchors_preset = 15
@@ -43,3 +47,16 @@ position = Vector2(637, 0)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_hxrmi")
 debug_color = Color(0.85631895, 0.28494865, 0.75924885, 0.41960785)
+
+[node name="TankCeilling" type="StaticBody2D" parent="." unique_id=1688022149]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TankCeilling" unique_id=105524864]
+position = Vector2(68, 5)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_j343n")
+
+[node name="TankFloor" type="StaticBody2D" parent="." unique_id=1093975457]
+position = Vector2(35, 629)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TankFloor" unique_id=287165322]
+shape = SubResource("WorldBoundaryShape2D_q6obk")

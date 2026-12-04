@@ -16,7 +16,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func change_label(num :String):
+func change_label(num :String): 
 	$Label.text = num
 
 func disable_enable_fish(idk :bool):

@@ -9,6 +9,9 @@ func _process(delta: float) -> void:
 	pass
 	
 func fill_fish():
+	for child in $Fish/GridContainer.get_children():
+		child.queue_free()
+	
 	var fish_list = Globals.inventory_fish
 	for fish_name in fish_list.keys():
 		var fish = load("res://settingsMenu/inventory_fish_display.tscn").instantiate()
@@ -19,6 +22,7 @@ func fill_fish():
 
 func _on_exit_pressed() -> void:
 	self.visible = false
+	
 
 func _on_shop_tab_pressed() -> void:
 	$Shop.visible = true
@@ -26,6 +30,8 @@ func _on_shop_tab_pressed() -> void:
 	$Settings.visible = false 
 
 func _on_fish_tab_pressed() -> void:
+	fill_fish()
+	
 	$Shop.visible = false
 	$Fish.visible = true
 	$Settings.visible = false 
@@ -34,3 +40,7 @@ func _on_settings_tab_pressed() -> void:
 	$Shop.visible = false
 	$Fish.visible = false
 	$Settings.visible = true 
+
+
+func _on_visibility_changed() -> void:
+	fill_fish()

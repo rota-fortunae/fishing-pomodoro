@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bnrcf87dgowbp"]
 
 [ext_resource type="Script" uid="uid://b6slsl75h651r" path="res://fishing/fish_minigame.gd" id="1_sqpqj"]
-[ext_resource type="Texture2D" uid="uid://dp2q7aj0cgvwb" path="res://art/fishtankframe.png" id="3_78wfu"]
+[ext_resource type="Texture2D" uid="uid://dkv7y28qxcrcp" path="res://art/fishing_screen.png" id="3_78wfu"]
 [ext_resource type="Texture2D" uid="uid://bjtvajey85ywi" path="res://art/black_square.png" id="4_4r7pl"]
 [ext_resource type="Texture2D" uid="uid://cjw7j6dsa6rrx" path="res://art/test_surprise.png" id="5_7tvle"]
 [ext_resource type="Texture2D" uid="uid://m6xcw0ytqhhg" path="res://art/new_sign.png" id="6_khi3d"]
@@ -24,6 +24,16 @@ shader_parameter/pattern = 0
 shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ip871"]
+viewport_path = NodePath("CanvasLayer/Sprite2D/SubViewport")
+
+[sub_resource type="Gradient" id="Gradient_78wfu"]
+offsets = PackedFloat32Array(0, 0.2005814, 0.24127907)
+colors = PackedColorArray(0.8944472, 0.8944472, 0.8944472, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j343n"]
+gradient = SubResource("Gradient_78wfu")
 
 [node name="Fishing" type="Control" unique_id=421851226]
 layout_mode = 3
@@ -50,10 +60,10 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_78wfu")
 region_rect = Rect2(0, 0, 128, 128)
-patch_margin_left = 8
-patch_margin_top = 8
+patch_margin_left = 56
+patch_margin_top = 112
 patch_margin_right = 8
-patch_margin_bottom = 16
+patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
@@ -136,6 +146,18 @@ offset_right = 24.0
 offset_bottom = 40.0
 texture_normal = ExtResource("11_4r7pl")
 texture_pressed = ExtResource("12_78wfu")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1765289412]
+texture = SubResource("ViewportTexture_ip871")
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/Sprite2D" unique_id=1822066019]
+transparent_bg = true
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer/Sprite2D/SubViewport" unique_id=884021752]
+position = Vector2(-35, 0)
+points = PackedVector2Array(82, 37, 385, 67)
+width = 1.0
+texture = SubResource("GradientTexture1D_j343n")
 
 [node name="ArrowLayer" type="CanvasLayer" parent="." unique_id=2104370859]
 follow_viewport_enabled = true

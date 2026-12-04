@@ -59,6 +59,9 @@ func _ready() -> void:
 	settings_menu = MENU_SCENE.instantiate()
 	ui_layer.add_child(settings_menu)
 	settings_menu.visible = false
+	
+	get_window().size.x = window_size.x
+	get_window().size.y = window_size.y
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -74,10 +77,11 @@ func save_game() -> void:
 	var save_dict = {
 		"inventory_fish": inventory_fish,
 		"timer_settings": timer_settings,
-		"window_size": {"x": window_size.x, "y": window_size.y},
+		"window_size": {"x": get_window().size.x, "y": get_window().size.y},
 		"fishing_streak": fishing_streak,
 		"fish_speed" : fish_speed
 	}
+
 
 	var save_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if save_file:
@@ -109,6 +113,16 @@ func load_game() -> void:
 			var ws = saved_data["window_size"]
 			window_size = Vector2i(int(ws["x"]), int(ws["y"]))
 
+func reset_save() -> void: 
+	#reset variables to default values
+	inventory_fish = {}
+	timer_settings = {"study": 25, "short_break": 5, "long_break": 15}
+	window_size = Vector2i(640, 640)
+	fishing_streak = 0
+	fish_speed = 50
+	
+	save_game()
+
 
 signal fish_caught(fish_name: String, is_new: bool)
 
@@ -123,6 +137,8 @@ func caught_fish(fish: String, new_fish: bool):
 
 	print(inventory_fish)
 	fish_caught.emit(fish, new_fish)
+
+
 
 func switch_to_aquarium(PomodoroTimer: Control):
 	print("aquariuming")

@@ -29,11 +29,15 @@ func fill_aquarium() -> void:
 func _ready() -> void:
 	get_tree().get_root().size_changed.connect(_on_window_resized)
 	$RightWall.position.x = get_viewport_rect().size.x - 3
+	$TankFloor.position.y = get_viewport_rect().size.y - 12
+	
 	flatten_fish()
 	fill_aquarium()
 
 func _on_window_resized() -> void:
 	$RightWall.position.x = get_viewport_rect().size.x - 3
+	$TankFloor.position.y = get_viewport_rect().size.y - 12
+	
 	fill_aquarium()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

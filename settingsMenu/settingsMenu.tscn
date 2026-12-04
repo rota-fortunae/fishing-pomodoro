@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://geu6ohyhl8w3" path="res://art/menu.png" id="1_qfv5y"]
 [ext_resource type="PackedScene" uid="uid://fw0urmphhqob" path="res://settingsMenu/inventory_fish_display.tscn" id="3_8vepe"]
 [ext_resource type="LabelSettings" uid="uid://bnnc7o5xr5ckx" path="res://settings_label.tres" id="4_5kigb"]
+[ext_resource type="Script" uid="uid://bciqq4ot23ch4" path="res://settingsMenu/settings.gd" id="4_86cnk"]
 [ext_resource type="Theme" uid="uid://bhgq7kgqqt8ho" path="res://settings_theme.tres" id="5_5kigb"]
 [ext_resource type="Texture2D" uid="uid://bwu2risqbvvov" path="res://art/temp_note_shadow.png" id="5_7hdjn"]
 [ext_resource type="ButtonGroup" uid="uid://xlmkaxlt06o8" path="res://menu_button_group.tres" id="5_d4mmu"]
@@ -37,6 +38,7 @@ offset_bottom = 106.0
 texture = ExtResource("1_qfv5y")
 
 [node name="Fish" type="Control" parent="." unique_id=514652738]
+visible = false
 anchors_preset = 0
 offset_left = 36.0
 offset_top = 12.0
@@ -60,10 +62,10 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Settings" type="Control" parent="." unique_id=368662020]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("4_86cnk")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Settings" unique_id=618673724]
 layout_mode = 0
@@ -120,6 +122,14 @@ offset_bottom = 61.0
 theme = ExtResource("5_5kigb")
 text = "always on top"
 
+[node name="ResetButton" type="Button" parent="Settings/ScrollContainer/Container" unique_id=662966672]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 57.0
+offset_right = 80.0
+offset_bottom = 88.0
+text = "RESET"
+
 [node name="Exit" type="TextureButton" parent="." unique_id=2028620826]
 layout_mode = 0
 offset_left = 98.0
@@ -170,6 +180,8 @@ texture_normal = ExtResource("5_7hdjn")
 texture_pressed = SubResource("ImageTexture_xs4pv")
 texture_hover = SubResource("ImageTexture_7nm3m")
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="visibility_changed" from="Settings/ScrollContainer/Container/ResetButton" to="." method="_on_reset_button_visibility_changed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="FishTab" to="." method="_on_fish_tab_pressed"]
 [connection signal="pressed" from="ShopTab" to="." method="_on_shop_tab_pressed"]
