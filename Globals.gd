@@ -89,7 +89,8 @@ func save_game() -> void:
 
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
-		return
+		print("I didn't find a save file, so i'm making a new one!")
+		save_game()
 
 	var save_file = FileAccess.open(SAVE_PATH, FileAccess.READ)
 	if not save_file:
