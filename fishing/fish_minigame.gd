@@ -10,6 +10,13 @@ var arrow_list = []
 var fish_difficulty = 10
 
 func _ready() -> void:
+	#var trash = ["seaweed"]
+	#var basic = ["butterfish", "brook_trout", "coral_trout", "regal_blue_tang", "flounder", "koi"]
+	#var uncommon = ["moon_jellyfish", "horseshoe_crab", "humuhumunukunukuapua'a", "spotted_eagle_ray", "sockeye_salmon", "swordfish"]
+	#var legendary = ["leafy_seadragon", "deep_sea_isopod", "sunfish", "sea_bunny"]
+	#for i in trash+basic+uncommon+legendary:
+		#Globals.caught_fish(i, true)
+	
 	pass
 
 func _process(delta: float) -> void:
@@ -82,8 +89,8 @@ func go_fishing():
 func select_fish(difficulty):
 	var trash = ["seaweed"]
 	var basic = ["butterfish", "brook_trout", "coral_trout", "regal_blue_tang", "flounder", "koi"]
-	var uncommon = ["moon_jellyfish", "horseshoe_crab", "humuhumunukunukuapua'a", "spotted_eagle_ray", "sockeye_salmon"]
-	var legendary = ["leafy_seadragon", "deep_sea_isopod", "sunfish"]
+	var uncommon = ["moon_jellyfish", "horseshoe_crab", "humuhumunukunukuapua'a", "spotted_eagle_ray", "sockeye_salmon", "swordfish"]
+	var legendary = ["leafy_seadragon", "deep_sea_isopod", "sunfish", "sea_bunny"]
 	
 	if difficulty < 8:
 		if randi_range(1,10) == 5:

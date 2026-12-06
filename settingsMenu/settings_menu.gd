@@ -9,7 +9,8 @@ func _process(delta: float) -> void:
 	pass
 	
 func fill_fish():
-	for child in $Fish/GridContainer.get_children():
+	var fish_grid = $Fish/ScrollContainer/GridContainer
+	for child in fish_grid.get_children():
 		child.queue_free()
 	
 	var fish_list = Globals.inventory_fish
@@ -18,7 +19,7 @@ func fill_fish():
 		fish.fish_name = fish_name
 		fish.fish_number = fish_list[fish_name].reduce(func(accum, number): return accum + number, 0)
 		
-		$Fish/GridContainer.add_child(fish)
+		fish_grid.add_child(fish)
 
 func _on_exit_pressed() -> void:
 	self.visible = false

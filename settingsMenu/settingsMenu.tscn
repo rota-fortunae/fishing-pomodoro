@@ -38,25 +38,37 @@ offset_bottom = 106.0
 texture = ExtResource("1_qfv5y")
 
 [node name="Fish" type="Control" parent="." unique_id=514652738]
-visible = false
 anchors_preset = 0
 offset_left = 36.0
 offset_top = 12.0
 offset_right = 36.0
 offset_bottom = 28.0
 
-[node name="GridContainer" type="GridContainer" parent="Fish" unique_id=43505478]
-layout_mode = 0
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 53.0
+[node name="ScrollContainer" type="ScrollContainer" parent="Fish" unique_id=618673724]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -9.0
+offset_right = 77.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="Fish/ScrollContainer" unique_id=43505478]
+layout_mode = 2
 columns = 4
 
-[node name="InventoryFishDisplay" parent="Fish/GridContainer" unique_id=453920416 instance=ExtResource("3_8vepe")]
+[node name="InventoryFishDisplay" parent="Fish/ScrollContainer/GridContainer" unique_id=453920416 instance=ExtResource("3_8vepe")]
 layout_mode = 2
 stretch_mode = 2
 
 [node name="Shop" type="Control" parent="." unique_id=1008674396]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -67,17 +79,14 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("4_86cnk")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Settings" unique_id=618673724]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 3.0
-offset_right = 106.0
-offset_bottom = 103.0
+[node name="Container" type="Control" parent="Settings" unique_id=1732969864]
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 4.0
+offset_bottom = 4.0
 
-[node name="Container" type="Control" parent="Settings/ScrollContainer" unique_id=1732969864]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Settings/ScrollContainer/Container" unique_id=1212928109]
+[node name="Label" type="Label" parent="Settings/Container" unique_id=1212928109]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 4.0
@@ -86,23 +95,23 @@ offset_bottom = 27.0
 text = "master audio "
 label_settings = ExtResource("4_5kigb")
 
-[node name="HSlider" type="HSlider" parent="Settings/ScrollContainer/Container/Label" unique_id=589794669]
+[node name="HSlider" type="HSlider" parent="Settings/Container/Label" unique_id=589794669]
 layout_mode = 0
 offset_top = 10.0
 offset_right = 81.0
 offset_bottom = 26.0
 
-[node name="CheckBox" type="CheckBox" parent="Settings/ScrollContainer/Container" unique_id=247977679]
+[node name="CheckBox" type="CheckBox" parent="Settings/Container" unique_id=247977679]
 custom_maximum_size = Vector2(50, 10)
 layout_mode = 0
 offset_left = 15.0
 offset_top = 35.0
-offset_right = 52.0
+offset_right = 39.0
 offset_bottom = 45.0
 theme = ExtResource("5_5kigb")
 text = "sfx"
 
-[node name="CheckBox2" type="CheckBox" parent="Settings/ScrollContainer/Container" unique_id=888140139]
+[node name="CheckBox2" type="CheckBox" parent="Settings/Container" unique_id=888140139]
 visible = false
 layout_mode = 0
 offset_left = 14.0
@@ -112,7 +121,7 @@ offset_bottom = 52.0
 theme = ExtResource("5_5kigb")
 text = "music"
 
-[node name="CheckBox3" type="CheckBox" parent="Settings/ScrollContainer/Container" unique_id=784635325]
+[node name="CheckBox3" type="CheckBox" parent="Settings/Container" unique_id=784635325]
 visible = false
 layout_mode = 0
 offset_left = 14.0
@@ -122,7 +131,7 @@ offset_bottom = 61.0
 theme = ExtResource("5_5kigb")
 text = "always on top"
 
-[node name="ResetButton" type="Button" parent="Settings/ScrollContainer/Container" unique_id=662966672]
+[node name="ResetButton" type="Button" parent="Settings/Container" unique_id=662966672]
 layout_mode = 0
 offset_left = 26.0
 offset_top = 57.0
@@ -181,7 +190,7 @@ texture_pressed = SubResource("ImageTexture_xs4pv")
 texture_hover = SubResource("ImageTexture_7nm3m")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
-[connection signal="visibility_changed" from="Settings/ScrollContainer/Container/ResetButton" to="." method="_on_reset_button_visibility_changed"]
+[connection signal="visibility_changed" from="Settings/Container/ResetButton" to="." method="_on_reset_button_visibility_changed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="FishTab" to="." method="_on_fish_tab_pressed"]
 [connection signal="pressed" from="ShopTab" to="." method="_on_shop_tab_pressed"]
