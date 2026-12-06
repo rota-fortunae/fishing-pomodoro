@@ -6,6 +6,7 @@ extends Node2D
 #@onready var inventory_fish = {
 	#
 #}
+
 @onready var inventory_fish = { }
 @onready var timer_settings = {"study": 25, "short_break": 5, "long_break":15}
 @onready var window_size: Vector2i = Vector2i(640, 640)
