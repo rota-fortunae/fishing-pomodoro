@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://cs8us738dhk7f" path="res://art/TinyUnicode.ttf" id="1_4pwcn"]
 [ext_resource type="Texture2D" uid="uid://d4gh8nwhh33hv" path="res://art/checked_box.png" id="1_c4yp0"]
 [ext_resource type="Texture2D" uid="uid://c68lf88nx7cfo" path="res://art/unchecked_box.png" id="2_vfxh0"]
+[ext_resource type="Texture2D" uid="uid://ksi52xm5bpwt" path="res://art/slider_grabber.png" id="4_x22y6"]
 
 [sub_resource type="FontVariation" id="FontVariation_f2pj0"]
 base_font = ExtResource("1_4pwcn")
@@ -59,6 +60,21 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vfxh0"]
+load_path = "res://.godot/imported/slider_bg.png-fcce0da30fde84ee2fd438d6f2e98196.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x22y6"]
+bg_color = Color(0.59607846, 0.34509805, 0.40784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rioa"]
+bg_color = Color(0.7176471, 0.5176471, 0.50980395, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8pejn"]
+bg_color = Color(0.7176471, 0.5176471, 0.50980395, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.7176471, 0.5176471, 0.50980395, 1)
+
 [resource]
 default_font = ExtResource("1_4pwcn")
 CheckBox/colors/checkbox_checked_color = Color(1, 1, 1, 1)
@@ -90,3 +106,9 @@ CheckBox/styles/hover = SubResource("StyleBoxEmpty_vsna7")
 CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_vsna7")
 CheckBox/styles/normal = SubResource("StyleBoxEmpty_vsna7")
 CheckBox/styles/pressed = SubResource("StyleBoxEmpty_vsna7")
+HSlider/icons/grabber = ExtResource("4_x22y6")
+HSlider/icons/grabber_highlight = ExtResource("4_x22y6")
+HSlider/icons/tick = SubResource("CompressedTexture2D_vfxh0")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_x22y6")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_7rioa")
+HSlider/styles/slider = SubResource("StyleBoxFlat_8pejn")
