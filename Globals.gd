@@ -8,10 +8,19 @@ extends Node2D
 #}
 
 @onready var inventory_fish = { }
+@onready var display_fish = []
 @onready var timer_settings = {"study": 25, "short_break": 5, "long_break":15}
 @onready var window_size: Vector2i = Vector2i(640, 640)
 @onready var fishing_streak = 0
-@onready var fish_speed = 50
+@onready var window_position = Vector2i(0,0)
+
+@onready var fullscreen: bool = false
+@onready var on_top: bool = false
+@onready var sfx: int = 100
+@onready var music: int = 100
+@onready var master_audio: int = 100
+@onready var fish_speed: int = 50
+@onready var spawn_rate: int = 50
 
 const POMODORO_SCENE = preload("res://pomodoro/pomodoro_timer.tscn")
 var pomodoro_timer :Control
@@ -19,16 +28,27 @@ var pomodoro_timer :Control
 const MENU_SCENE = preload("res://settingsMenu/settingsMenu.tscn")
 var settings_menu :Control 
 
-#could possibly add fish spawn frequency? 
-#adjust spawn and despawn ratios in aquarium.gd
+@onready var settings_dict = {
+	"fullscreen": fullscreen,
+	"on_top": on_top,
+	"sfx": sfx, 
+	"music": music, 
+	"master_audio": master_audio, 
+	"fish_speed": fish_speed,
+	"spawn_rate":spawn_rate,
+	"timer_settings": timer_settings,
+}
 
 @onready var save_dict = {
 	"inventory_fish": inventory_fish,
-	"timer_settings": timer_settings,
+	"display_fish":display_fish,
 	"window_size": window_size,
-	"fishing_streak": fishing_streak,
-	"fish_speed" : fish_speed
+	"window_position": window_position, 
+	"fishing_streak": fishing_streak, 
+	"settings_dict": settings_dict,
+	
 }
+
 
 const SAVE_DIR = "user://save_data/"
 const SAVE_PATH = "user://save_data/savegame.json"
@@ -51,6 +71,13 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	load_game()
 	
+	#applying loaded window settings
+	var win = get_window()
+	win.size = window_size
+	if window_position != Vector2i.ZERO:
+		win.position = window_position
+	win.always_on_top = on_top
+	win.mode = Window.MODE_FULLSCREEN if fullscreen else Window.MODE_WINDOWED
 	var ui_layer = CanvasLayer.new()
 	ui_layer.layer = 2
 	add_child(ui_layer)
@@ -74,55 +101,86 @@ func open_menu():
 func save_game() -> void:
 	if not DirAccess.dir_exists_absolute(SAVE_DIR):
 		DirAccess.make_dir_recursive_absolute(SAVE_DIR)
-
-	var save_dict = {
+		
+	var win = get_window()
+	var current_save_data = {
 		"inventory_fish": inventory_fish,
-		"timer_settings": timer_settings,
-		"window_size": {"x": get_window().size.x, "y": get_window().size.y},
+		"display_fish": display_fish,
 		"fishing_streak": fishing_streak,
-		"fish_speed" : fish_speed
+		"window_size": {"x": win.size.x, "y": win.size.y},
+		"window_position": {"x": win.position.x, "y": win.position.y},
+		"settings": {
+			"fullscreen": fullscreen,
+			"on_top": on_top,
+			"sfx": sfx,
+			"music": music,
+			"master_audio": master_audio,
+			"fish_speed": fish_speed,
+			"spawn_rate": spawn_rate,
+			"timer_settings": timer_settings
+		}
 	}
-
-
+	
 	var save_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if save_file:
-		save_file.store_line(JSON.stringify(save_dict))	
+		save_file.store_line(JSON.stringify(current_save_data))
+
 
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
-		print("I didn't find a save file, so i'm making a new one!")
+		print("I didn't find a save file, so I'm making a new one!")
 		save_game()
+		return # No need to read the file we just wrote from default values
 
 	var save_file = FileAccess.open(SAVE_PATH, FileAccess.READ)
 	if not save_file:
 		return
-
+		
 	var json_string = save_file.get_line()
 	var json = JSON.new()
 	var parse_result = json.parse(json_string)
-	print("loaded data:")
-	print(json.data)
-
+	
 	if parse_result == OK and typeof(json.data) == TYPE_DICTIONARY:
 		var saved_data = json.data
-		
 		inventory_fish = saved_data.get("inventory_fish", inventory_fish)
-		timer_settings = saved_data.get("timer_settings", timer_settings)
+		display_fish = saved_data.get("display_fish", display_fish)
 		fishing_streak = int(saved_data.get("fishing_streak", fishing_streak))
-		fish_speed = int(saved_data.get("fish_speed", fish_speed))
 		
 		if saved_data.has("window_size"):
 			var ws = saved_data["window_size"]
 			window_size = Vector2i(int(ws["x"]), int(ws["y"]))
+			
+		if saved_data.has("window_position"):
+			var wp = saved_data["window_position"]
+			window_position = Vector2i(int(wp["x"]), int(wp["y"]))
+			
+		if saved_data.has("settings") and typeof(saved_data["settings"]) == TYPE_DICTIONARY:
+			var s = saved_data["settings"]
+			fullscreen = bool(s.get("fullscreen", fullscreen))
+			on_top = bool(s.get("on_top", on_top))
+			sfx = int(s.get("sfx", sfx))
+			music = int(s.get("music", music))
+			master_audio = int(s.get("master_audio", master_audio))
+			fish_speed = int(s.get("fish_speed", fish_speed))
+			spawn_rate = int(s.get("spawn_rate", spawn_rate))
+			timer_settings = s.get("timer_settings", timer_settings)
 
 func reset_save() -> void: 
 	#reset variables to default values
-	inventory_fish = {}
-	timer_settings = {"study": 25, "short_break": 5, "long_break": 15}
-	window_size = Vector2i(640, 640)
+	inventory_fish = { }
+	display_fish = []
+	timer_settings = {"study": 25, "short_break": 5, "long_break":15}
+	window_size= Vector2i(640, 640)
 	fishing_streak = 0
-	fish_speed = 50
-	
+	window_position = Vector2i(0,0)
+
+	fullscreen = false
+	on_top = false
+	sfx= 100
+	music= 100
+	master_audio= 100
+	fish_speed= 50
+	spawn_rate= 50
 	save_game()
 
 
@@ -152,4 +210,5 @@ func switch_to_fishing(PomodoroTimer: Control):
 	print("fishinging")
 	get_tree().change_scene_to_file("res://fishing/fishing.tscn")
 
+	
 	
