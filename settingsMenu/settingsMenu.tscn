@@ -83,64 +83,68 @@ script = ExtResource("4_86cnk")
 
 [node name="Container" type="Control" parent="Settings" unique_id=1732969864]
 anchors_preset = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -3.0
+offset_top = 1.0
+offset_right = -3.0
+offset_bottom = 1.0
 
 [node name="Label" type="Label" parent="Settings/Container" unique_id=1212928109]
 layout_mode = 0
-offset_left = 15.0
-offset_top = 4.0
-offset_right = 76.0
-offset_bottom = 27.0
-text = "master audio "
+offset_left = 13.0
+offset_top = 5.0
+offset_right = 109.0
+offset_bottom = 66.0
+text = "master audio
+sfx
+music
+work / break / break"
 label_settings = ExtResource("4_5kigb")
 
-[node name="HSlider" type="HSlider" parent="Settings/Container/Label" unique_id=589794669]
+[node name="HSlider" type="HSlider" parent="Settings/Container" unique_id=589794669]
+custom_minimum_size = Vector2(4, 0)
+custom_maximum_size = Vector2(-1, 4)
 layout_mode = 0
-offset_top = 6.0
-offset_right = 81.0
+offset_left = 13.0
+offset_top = 18.0
+offset_right = 94.0
 offset_bottom = 22.0
 theme = ExtResource("5_5kigb")
 
-[node name="CheckBox" type="CheckBox" parent="Settings/Container" unique_id=247977679]
-custom_maximum_size = Vector2(50, 10)
+[node name="HSlider2" type="HSlider" parent="Settings/Container" unique_id=1064371282]
+custom_minimum_size = Vector2(81, 0)
+custom_maximum_size = Vector2(-1, 4)
 layout_mode = 0
-offset_left = 15.0
-offset_top = 35.0
-offset_right = 39.0
-offset_bottom = 45.0
+offset_left = 13.0
+offset_top = 34.0
+offset_right = 94.0
+offset_bottom = 38.0
 theme = ExtResource("5_5kigb")
-theme_override_constants/h_separation = -3
-text = "sfx"
 
-[node name="CheckBox2" type="CheckBox" parent="Settings/Container" unique_id=888140139]
-visible = false
+[node name="HSlider3" type="HSlider" parent="Settings/Container" unique_id=942486767]
+custom_minimum_size = Vector2(81, 0)
+custom_maximum_size = Vector2(-1, 4)
 layout_mode = 0
-offset_left = 14.0
-offset_top = 28.0
-offset_right = 64.0
-offset_bottom = 52.0
+offset_left = 13.0
+offset_top = 50.0
+offset_right = 94.0
+offset_bottom = 54.0
 theme = ExtResource("5_5kigb")
-text = "music"
 
-[node name="CheckBox3" type="CheckBox" parent="Settings/Container" unique_id=784635325]
-visible = false
+[node name="SpinBox" type="SpinBox" parent="Settings/Container" unique_id=1794225571]
+custom_minimum_size = Vector2(10, 10)
 layout_mode = 0
-offset_left = 14.0
-offset_top = 37.0
-offset_right = 104.0
-offset_bottom = 61.0
-theme = ExtResource("5_5kigb")
-text = "always on top"
+offset_left = 13.0
+offset_top = 66.0
+offset_right = 99.5
+offset_bottom = 97.0
 
 [node name="ResetButton" type="Button" parent="Settings/Container" unique_id=662966672]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 57.0
-offset_right = 80.0
-offset_bottom = 88.0
+offset_left = 13.000003
+offset_top = 84.0
+offset_right = 67.0
+offset_bottom = 115.0
+scale = Vector2(0.3539248, 0.28765061)
 text = "RESET"
 
 [node name="Exit" type="TextureButton" parent="." unique_id=2028620826]
