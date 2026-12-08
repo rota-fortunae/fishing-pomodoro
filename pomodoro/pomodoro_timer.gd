@@ -1,8 +1,8 @@
 extends Control
 
-@onready var short_break = Globals.timer_settings["short_break"]
-@onready var long_break = Globals.timer_settings["long_break"]
-@onready var study_time = Globals.timer_settings["study"] 
+#@onready var Globals.timer_settings["short_break"] = Globals.timer_settings["Globals.timer_settings["short_break"]"]
+#@onready var Globals.timer_settings["long_break"] = Globals.timer_settings["Globals.timer_settings["long_break"]"]
+#@onready var Globals.timer_settings["study"]  = Globals.timer_settings["study"] 
 
 @onready var timer = $Timer
 @onready var pomodoro_round = 1
@@ -16,12 +16,12 @@ signal study_ended
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if on_break:
-		timer.wait_time = short_break * 60
+		timer.wait_time = Globals.timer_settings["short_break"] * 60
 	else:
-		timer.wait_time = study_time * 60
+		timer.wait_time = Globals.timer_settings["study"]  * 60
 		
 	$RoundDisplay.text = "1/4"
-	$Label.text = "%02d:%02d" % [study_time, 00]
+	$Label.text = "%02d:%02d" % [Globals.timer_settings["study"] , 00]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -49,21 +49,21 @@ func _on_timer_timeout() -> void:
 	if on_break:
 		Globals.switch_to_aquarium(self)
 		on_break = false 
-		timer.wait_time = study_time * 60
+		timer.wait_time = Globals.timer_settings["study"]  * 60
 		
 		pomodoro_round += 1
 		if pomodoro_round == 5: 
 			pomodoro_round = 1
 		$RoundDisplay.text = str(pomodoro_round)+"/4"
 		
-		$Label.text = "%02d:%02d" % [study_time, 00]
+		$Label.text = "%02d:%02d" % [Globals.timer_settings["study"] , 00]
 	else:
 		Globals.switch_to_fishing(self)
 		on_break = true
 		if pomodoro_round > 3:
-			timer.wait_time = long_break * 60
-			$Label.text = "%02d:%02d" % [long_break, 00]
+			timer.wait_time = Globals.timer_settings["long_break"] * 60
+			$Label.text = "%02d:%02d" % [Globals.timer_settings["long_break"], 00]
 		else: 
-			timer.wait_time = short_break * 60
-			$Label.text = "%02d:%02d" % [short_break, 00]
+			timer.wait_time = Globals.timer_settings["short_break"] * 60
+			$Label.text = "%02d:%02d" % [Globals.timer_settings["short_break"], 00]
 			
