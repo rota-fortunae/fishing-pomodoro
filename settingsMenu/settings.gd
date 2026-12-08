@@ -20,7 +20,6 @@ func _on_reset_button_pressed() -> void:
 	Globals.reset_save()
 	
 	
-
 func _on_master_audio_slider_drag_ended(value_changed: bool) -> void:
 	Globals.master_audio = int($Container/MasterAudioSlider.value)
 

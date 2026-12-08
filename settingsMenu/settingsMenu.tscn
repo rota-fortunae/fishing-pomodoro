@@ -24,26 +24,32 @@
 
 [node name="SettingsMenu" type="Control" unique_id=830095350]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_left = 0.409
+anchor_top = 0.418
+anchor_right = 0.592
+anchor_bottom = 0.582
+offset_left = 58.23999
+offset_top = 52.47998
+offset_right = -58.880005
+offset_bottom = -52.48001
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_d4mmu")
 
 [node name="Background" type="TextureRect" parent="." unique_id=209899175]
-layout_mode = 0
-offset_right = 118.0
-offset_bottom = 106.0
+layout_mode = 1
+offset_left = -59.0
+offset_top = -53.0
+offset_right = 59.0
+offset_bottom = 53.0
 texture = ExtResource("1_qfv5y")
 
 [node name="Fish" type="Control" parent="." unique_id=514652738]
-visible = false
 anchors_preset = 0
-offset_left = 36.0
-offset_top = 12.0
-offset_right = 36.0
-offset_bottom = 28.0
+offset_left = -18.0
+offset_top = -44.0
+offset_right = -18.0
+offset_bottom = -28.0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Fish" unique_id=618673724]
 custom_minimum_size = Vector2(90, 80)
@@ -72,13 +78,18 @@ stretch_mode = 2
 [node name="Shop" type="Control" parent="." unique_id=1008674396]
 visible = false
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -44.0
+offset_top = -43.0
+offset_right = -4.0
+offset_bottom = -3.0
 
 [node name="Settings" type="Control" parent="." unique_id=368662020]
+visible = false
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -57.0
+offset_top = -56.0
+offset_right = -17.0
+offset_bottom = -16.0
 script = ExtResource("4_86cnk")
 
 [node name="Container" type="Control" parent="Settings" unique_id=1732969864]
@@ -166,29 +177,29 @@ value = 15.0
 
 [node name="ResetButton" type="Button" parent="Settings/Container" unique_id=662966672]
 layout_mode = 0
-offset_left = 13.000003
+offset_left = 14.000001
 offset_top = 84.0
-offset_right = 67.0
+offset_right = 68.0
 offset_bottom = 115.0
 scale = Vector2(0.3539248, 0.28765061)
 text = "RESET"
 
 [node name="Exit" type="TextureButton" parent="." unique_id=2028620826]
 layout_mode = 0
-offset_left = 98.0
-offset_top = 85.0
-offset_right = 138.0
-offset_bottom = 125.0
+offset_left = 41.0
+offset_top = 36.0
+offset_right = 81.0
+offset_bottom = 76.0
 texture_normal = ExtResource("6_6tsua")
 
 [node name="FishTab" type="TextureButton" parent="." unique_id=944884785]
 modulate = Color(1, 1, 1, 0.62352943)
 custom_maximum_size = Vector2(6, 13)
 layout_mode = 0
-offset_left = 104.0
-offset_top = 16.0
-offset_right = 144.0
-offset_bottom = 56.0
+offset_left = 52.0
+offset_top = -39.0
+offset_right = 58.0
+offset_bottom = -26.0
 toggle_mode = true
 button_pressed = true
 button_group = ExtResource("5_d4mmu")
@@ -199,10 +210,10 @@ texture_hover = SubResource("ImageTexture_d4mmu")
 [node name="ShopTab" type="TextureButton" parent="." unique_id=612466587]
 modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
-offset_left = 105.0
-offset_top = 31.0
-offset_right = 111.0
-offset_bottom = 44.0
+offset_left = 51.0
+offset_top = -24.0
+offset_right = 57.0
+offset_bottom = -11.0
 toggle_mode = true
 button_group = ExtResource("5_d4mmu")
 texture_normal = ExtResource("5_7hdjn")
@@ -213,10 +224,10 @@ texture_hover = SubResource("ImageTexture_hxrmi")
 modulate = Color(1, 1, 1, 0.67058825)
 custom_maximum_size = Vector2(6, 13)
 layout_mode = 0
-offset_left = 106.0
-offset_top = 48.0
-offset_right = 146.0
-offset_bottom = 88.0
+offset_left = 52.0
+offset_top = -8.0
+offset_right = 58.0
+offset_bottom = 5.0
 toggle_mode = true
 button_group = ExtResource("5_d4mmu")
 texture_normal = ExtResource("5_7hdjn")

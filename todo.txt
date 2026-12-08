@@ -12,8 +12,6 @@ fish - inventory (select multiple)
 shop 
 ADD CURRENCY? MICROTRANSACTIONS? 
 
-save window spawn position
-
 extra setting: position of the timer label? 
 
 is it ok for the pomodoro timer to be mixels
