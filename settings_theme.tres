@@ -164,26 +164,51 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"8\"><
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tiv0x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_adw0n"]
-texture = ExtResource("4_x22y6")
+[sub_resource type="ImageTexture" id="ImageTexture_8pejn"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0ld88"]
-texture = ExtResource("4_x22y6")
-texture_margin_left = 1.0
-texture_margin_top = 1.0
-texture_margin_right = 1.0
-texture_margin_bottom = 1.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ak4ck"]
+bg_color = Color(1, 0.8509804, 0.68235296, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pd70y"]
-texture = ExtResource("4_x22y6")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k78le"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.8509804, 0.68235296, 1)
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tiv0x"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.8509804, 0.68235296, 1)
+corner_detail = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dv2lb"]
-bg_color = Color(0.59607846, 0.34509805, 0.40784314, 1)
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+bg_color = Color(0.8666667, 0.6431373, 0.62352943, 1)
+corner_detail = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fm67t"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
 bg_color = Color(0.8666667, 0.6431373, 0.62352943, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bgc0d"]
 bg_color = Color(0.59607846, 0.34509805, 0.40784314, 1)
@@ -288,9 +313,15 @@ SpinBox/styles/up_background_disabled = SubResource("StyleBoxEmpty_k78le")
 SpinBox/styles/up_background_hovered = SubResource("StyleBoxFlat_lx152")
 SpinBox/styles/up_background_pressed = SubResource("StyleBoxFlat_maqc7")
 SpinBox/styles/up_down_buttons_separator = SubResource("StyleBoxEmpty_tiv0x")
-VScrollBar/styles/grabber = SubResource("StyleBoxTexture_adw0n")
-VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_0ld88")
-VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_pd70y")
+VScrollBar/icons/decrement = SubResource("ImageTexture_8pejn")
+VScrollBar/icons/decrement_highlight = SubResource("ImageTexture_8pejn")
+VScrollBar/icons/decrement_pressed = SubResource("ImageTexture_8pejn")
+VScrollBar/icons/increment = SubResource("ImageTexture_8pejn")
+VScrollBar/icons/increment_highlight = SubResource("ImageTexture_8pejn")
+VScrollBar/icons/increment_pressed = SubResource("ImageTexture_8pejn")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_ak4ck")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_k78le")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_tiv0x")
 VScrollBar/styles/scroll = SubResource("StyleBoxFlat_dv2lb")
 VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_fm67t")
 VSlider/icons/grabber = ExtResource("4_x22y6")
