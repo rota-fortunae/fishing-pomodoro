@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://dd58haq2rgifs" path="res://settingsMenu/settings_menu.gd" id="1_d4mmu"]
 [ext_resource type="Texture2D" uid="uid://geu6ohyhl8w3" path="res://art/menu.png" id="1_qfv5y"]
+[ext_resource type="Script" uid="uid://c7w2h2rqnj8dw" path="res://settingsMenu/fish.gd" id="3_0xo56"]
 [ext_resource type="PackedScene" uid="uid://fw0urmphhqob" path="res://settingsMenu/inventory_fish_display.tscn" id="3_8vepe"]
 [ext_resource type="LabelSettings" uid="uid://bnnc7o5xr5ckx" path="res://settings_label.tres" id="4_5kigb"]
 [ext_resource type="Script" uid="uid://bciqq4ot23ch4" path="res://settingsMenu/settings.gd" id="4_86cnk"]
+[ext_resource type="AudioStream" uid="uid://ddusf1088qbj1" path="res://art/sound/coin.wav" id="4_758ag"]
 [ext_resource type="Theme" uid="uid://bhgq7kgqqt8ho" path="res://settings_theme.tres" id="5_5kigb"]
 [ext_resource type="Texture2D" uid="uid://bwu2risqbvvov" path="res://art/temp_note_shadow.png" id="5_7hdjn"]
 [ext_resource type="ButtonGroup" uid="uid://xlmkaxlt06o8" path="res://menu_button_group.tres" id="5_d4mmu"]
 [ext_resource type="Texture2D" uid="uid://cxn8f3v6u8kxn" path="res://art/right_arrow.png" id="6_6tsua"]
+[ext_resource type="FontFile" uid="uid://b4xurvsmxnqii" path="res://art/Mansalva-Regular.ttf" id="9_be3v7"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_7hdjn"]
 
@@ -34,6 +37,7 @@ offset_right = -58.880005
 offset_bottom = -52.48001
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("5_5kigb")
 script = ExtResource("1_d4mmu")
 
 [node name="Background" type="TextureRect" parent="." unique_id=209899175]
@@ -45,25 +49,27 @@ offset_bottom = 53.0
 texture = ExtResource("1_qfv5y")
 
 [node name="Fish" type="Control" parent="." unique_id=514652738]
+visible = false
 anchors_preset = 0
 offset_left = -18.0
 offset_top = -44.0
 offset_right = -18.0
 offset_bottom = -28.0
+script = ExtResource("3_0xo56")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Fish" unique_id=618673724]
 custom_minimum_size = Vector2(90, 80)
-custom_maximum_size = Vector2(90, 80)
+custom_maximum_size = Vector2(90, 75)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -26.0
+offset_left = -27.0
 offset_top = -8.0
-offset_right = 64.0
-offset_bottom = 72.0
+offset_right = 63.0
+offset_bottom = 67.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -75,13 +81,50 @@ columns = 4
 layout_mode = 2
 stretch_mode = 2
 
+[node name="SellFishOne" type="Button" parent="Fish" unique_id=328247088]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 78.0
+offset_right = 76.0
+offset_bottom = 119.0
+scale = Vector2(0.2, 0.2)
+theme = ExtResource("5_5kigb")
+text = "sell one (0)"
+
+[node name="SellFishAll" type="Button" parent="Fish" unique_id=1210366142]
+layout_mode = 0
+offset_left = -4.0000005
+offset_top = 78.0
+offset_right = 90.0
+offset_bottom = 119.0
+scale = Vector2(0.2, 0.2)
+theme = ExtResource("5_5kigb")
+text = "sell all (0)"
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="Fish/SellFishAll" unique_id=383687536]
+stream = ExtResource("4_758ag")
+
+[node name="HideFish" type="Button" parent="Fish" unique_id=1953674749]
+layout_mode = 0
+offset_left = 21.000002
+offset_top = 78.0
+offset_right = 98.0
+offset_bottom = 119.0
+scale = Vector2(0.2, 0.2)
+theme = ExtResource("5_5kigb")
+text = "hide (0)"
+
 [node name="Shop" type="Control" parent="." unique_id=1008674396]
-visible = false
 anchors_preset = 0
 offset_left = -44.0
 offset_top = -43.0
 offset_right = -4.0
 offset_bottom = -3.0
+
+[node name="VScrollBar" type="VScrollBar" parent="Shop" unique_id=790278644]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 58.0
 
 [node name="Settings" type="Control" parent="." unique_id=368662020]
 visible = false
@@ -99,21 +142,9 @@ offset_top = 1.0
 offset_right = -3.0
 offset_bottom = 1.0
 
-[node name="Label" type="Label" parent="Settings/Container" unique_id=1212928109]
-layout_mode = 0
-offset_left = 13.0
-offset_top = 5.0
-offset_right = 109.0
-offset_bottom = 66.0
-text = "master audio
-sfx
-music
-work / break / break"
-label_settings = ExtResource("4_5kigb")
-
 [node name="MasterAudioSlider" type="HSlider" parent="Settings/Container" unique_id=589794669]
 custom_minimum_size = Vector2(4, 0)
-custom_maximum_size = Vector2(-1, 4)
+custom_maximum_size = Vector2(45, 4)
 layout_mode = 0
 offset_left = 13.0
 offset_top = 18.0
@@ -121,25 +152,53 @@ offset_right = 94.0
 offset_bottom = 22.0
 theme = ExtResource("5_5kigb")
 
+[node name="Label" type="Label" parent="Settings/Container/MasterAudioSlider" unique_id=1212928109]
+custom_maximum_size = Vector2(50, -1)
+layout_mode = 0
+offset_top = -8.0
+offset_right = 50.0
+offset_bottom = 53.0
+theme = ExtResource("5_5kigb")
+text = "master audio
+"
+label_settings = ExtResource("4_5kigb")
+
 [node name="SfxSlider" type="HSlider" parent="Settings/Container" unique_id=1064371282]
-custom_minimum_size = Vector2(81, 0)
-custom_maximum_size = Vector2(-1, 4)
+custom_minimum_size = Vector2(45, 0)
+custom_maximum_size = Vector2(45, 4)
 layout_mode = 0
 offset_left = 13.0
-offset_top = 34.0
-offset_right = 94.0
-offset_bottom = 38.0
+offset_top = 32.0
+offset_right = 58.0
+offset_bottom = 36.0
 theme = ExtResource("5_5kigb")
 
+[node name="Label" type="Label" parent="Settings/Container/SfxSlider" unique_id=1144365689]
+layout_mode = 0
+offset_top = -9.0
+offset_right = 40.0
+offset_bottom = 13.0
+theme = ExtResource("5_5kigb")
+theme_override_fonts/font = ExtResource("9_be3v7")
+theme_override_font_sizes/font_size = 6
+text = "sfx"
+
 [node name="MusicSlider" type="HSlider" parent="Settings/Container" unique_id=942486767]
-custom_minimum_size = Vector2(81, 0)
-custom_maximum_size = Vector2(-1, 4)
+custom_minimum_size = Vector2(45, 0)
+custom_maximum_size = Vector2(45, 4)
 layout_mode = 0
 offset_left = 13.0
-offset_top = 50.0
-offset_right = 94.0
-offset_bottom = 54.0
+offset_top = 46.0
+offset_right = 58.0
+offset_bottom = 50.0
 theme = ExtResource("5_5kigb")
+
+[node name="Label" type="Label" parent="Settings/Container/MusicSlider" unique_id=1531243500]
+layout_mode = 0
+offset_top = -8.0
+offset_right = 40.0
+offset_bottom = 4.0
+text = "music"
 
 [node name="WorkSpin" type="SpinBox" parent="Settings/Container" unique_id=1794225571]
 custom_minimum_size = Vector2(10, 10)
@@ -149,9 +208,18 @@ offset_top = 66.0
 offset_right = 99.5
 offset_bottom = 97.0
 scale = Vector2(0.31030026, 0.30883837)
+theme = ExtResource("5_5kigb")
 min_value = 1.0
 max_value = 200.0
 value = 25.0
+
+[node name="CheckBox" type="CheckBox" parent="Settings/Container" unique_id=91661158]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 5.0
+offset_right = 111.0
+offset_bottom = 29.0
+text = "adfasdasdf"
 
 [node name="BreakSpin" type="SpinBox" parent="Settings/Container" unique_id=693426937]
 layout_mode = 0
@@ -235,6 +303,7 @@ texture_pressed = SubResource("ImageTexture_xs4pv")
 texture_hover = SubResource("ImageTexture_7nm3m")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="Fish/SellFishAll" to="Fish" method="_on_sell_fish_button_pressed"]
 [connection signal="drag_ended" from="Settings/Container/MasterAudioSlider" to="Settings" method="_on_master_audio_slider_drag_ended"]
 [connection signal="drag_ended" from="Settings/Container/SfxSlider" to="Settings" method="_on_sfx_slider_drag_ended"]
 [connection signal="drag_ended" from="Settings/Container/MusicSlider" to="Settings" method="_on_music_slider_drag_ended"]

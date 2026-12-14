@@ -59,7 +59,7 @@ func go_fishing():
 			
 		if pressed != "":
 			if arrow_list[0] == pressed:
-				$AudioStreamPlayer.stream=load("res://art/ding.mp3")
+				$AudioStreamPlayer.stream=load("res://art/sound/ding.mp3")
 				$AudioStreamPlayer.play()
 				arrow_list.pop_at(0)
 				var correct_sprite = sprite_list.pop_at(0)
@@ -70,7 +70,7 @@ func go_fishing():
 					for i in range(sprite_list.size()):
 						tween.tween_property(sprite_list[i], "position", sprite_list[i].position - Vector2(18, 0), 0.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			else: #failed game
-				$AudioStreamPlayer.stream=load("res://art/fail.mp3")
+				$AudioStreamPlayer.stream=load("res://art/sound/fail.mp3")
 				$AudioStreamPlayer.play()
 				Globals.fishing_streak = 0
 				fishing = false
@@ -79,6 +79,9 @@ func go_fishing():
 					sprite_list.pop_at(0).queue_free()
 
 	elif arrow_list.size() == 0: # won game
+		
+		$AudioStreamPlayer.stream=load("res://art/sound/reel_up.wav")
+		$AudioStreamPlayer.play()
 		
 		fishing = false
 		var newfish = select_fish(fish_difficulty)

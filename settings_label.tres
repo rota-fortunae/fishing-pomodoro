@@ -1,7 +1,8 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://bnnc7o5xr5ckx"]
 
-[ext_resource type="FontFile" uid="uid://cs8us738dhk7f" path="res://art/TinyUnicode.ttf" id="1_ua10h"]
+[ext_resource type="FontFile" uid="uid://b4xurvsmxnqii" path="res://art/Mansalva-Regular.ttf" id="1_ua10h"]
 
 [resource]
 font = ExtResource("1_ua10h")
+font_size = 6
 font_color = Color(0.59607846, 0.34509805, 0.40784314, 1)
