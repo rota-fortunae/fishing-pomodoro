@@ -17,9 +17,10 @@ func fill_fish():
 	for fish_name in fish_list.keys():
 		var fish = load("res://settingsMenu/inventory_fish_display.tscn").instantiate()
 		fish.fish_name = fish_name
-		fish.fish_number = fish_list[fish_name].reduce(func(accum, number): return accum + number, 0)
+		fish.fish_number = fish_list[fish_name][0]
 		
 		fish_grid.add_child(fish)
+	
 
 func _on_exit_pressed() -> void:
 	self.visible = false

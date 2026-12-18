@@ -1,9 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bhgq7kgqqt8ho"]
 
 [ext_resource type="FontFile" uid="uid://cs8us738dhk7f" path="res://art/TinyUnicode.ttf" id="1_4pwcn"]
-[ext_resource type="Texture2D" uid="uid://d4gh8nwhh33hv" path="res://art/checked_box.png" id="1_c4yp0"]
 [ext_resource type="FontFile" uid="uid://cshnuvl4rwa52" path="res://art/PatrickHand-Regular.ttf" id="1_x22y6"]
-[ext_resource type="Texture2D" uid="uid://c68lf88nx7cfo" path="res://art/unchecked_box.png" id="2_vfxh0"]
 [ext_resource type="Texture2D" uid="uid://ksi52xm5bpwt" path="res://art/slider_grabber.png" id="4_x22y6"]
 [ext_resource type="FontFile" uid="uid://b4xurvsmxnqii" path="res://art/Mansalva-Regular.ttf" id="5_8pejn"]
 
@@ -80,10 +78,6 @@ corner_detail = 5
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".37\" rx=\"2.333\"/><path fill=\"#1a1a1a\" fill-opacity=\".5\" d=\"m11.5 3.75-5.6 5.6-1.7-1.7-1.5 1.5 3.2 3.2 7.1-7.1z\"/></svg>
 "
 
-[sub_resource type="DPITexture" id="DPITexture_vfxh0"]
-_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" fill=\"#1a1a1a\" stroke=\"#fff\" stroke-opacity=\".75\" stroke-width=\"3\"/></svg>
-"
-
 [sub_resource type="DPITexture" id="DPITexture_x22y6"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fff\" fill-opacity=\".37\"/><circle cx=\"8\" cy=\"8\" r=\"4\" fill=\"#1a1a1a\" fill-opacity=\".5\"/></svg>
 "
@@ -99,33 +93,6 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">
 [sub_resource type="DPITexture" id="DPITexture_8ilw8"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".25\" rx=\"2.333\"/></svg>
 "
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vsna7"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1mjax"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.75)
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vfxh0"]
 load_path = "res://.godot/imported/slider_bg.png-fcce0da30fde84ee2fd438d6f2e98196.ctex"
@@ -216,7 +183,7 @@ bg_color = Color(0.59607846, 0.34509805, 0.40784314, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_be3v7"]
 bg_color = Color(0.7176471, 0.5176471, 0.50980395, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m62f8"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_adw0n"]
 bg_color = Color(0.8666667, 0.6431373, 0.62352943, 1)
 border_width_left = 2
 border_width_top = 2
@@ -247,32 +214,14 @@ Button/styles/focus = SubResource("StyleBoxFlat_vsna7")
 Button/styles/hover = SubResource("StyleBoxFlat_lx152")
 Button/styles/normal = SubResource("StyleBoxFlat_yhyfc")
 Button/styles/pressed = SubResource("StyleBoxFlat_maqc7")
-CheckBox/colors/checkbox_checked_color = Color(1, 1, 1, 1)
-CheckBox/colors/checkbox_unchecked_color = Color(1, 1, 1, 1)
-CheckBox/colors/font_color = Color(0.59607846, 0.34509805, 0.40784314, 1)
-CheckBox/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
-CheckBox/colors/font_focus_color = Color(0.59607846, 0.34509805, 0.40784314, 1)
-CheckBox/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
-CheckBox/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-CheckBox/colors/font_outline_color = Color(0, 0, 0, 1)
-CheckBox/colors/font_pressed_color = Color(1, 1, 1, 1)
 CheckBox/constants/outline_size = 0
-CheckBox/font_sizes/font_size = 6
+CheckBox/font_sizes/font_size = 20
 CheckBox/fonts/font = ExtResource("1_x22y6")
-CheckBox/icons/checked = ExtResource("1_c4yp0")
 CheckBox/icons/checked_disabled = SubResource("DPITexture_c4yp0")
-CheckBox/icons/radio_checked = SubResource("DPITexture_vfxh0")
 CheckBox/icons/radio_checked_disabled = SubResource("DPITexture_x22y6")
 CheckBox/icons/radio_unchecked = SubResource("DPITexture_8pejn")
 CheckBox/icons/radio_unchecked_disabled = SubResource("DPITexture_7rioa")
-CheckBox/icons/unchecked = ExtResource("2_vfxh0")
 CheckBox/icons/unchecked_disabled = SubResource("DPITexture_8ilw8")
-CheckBox/styles/disabled = SubResource("StyleBoxEmpty_vsna7")
-CheckBox/styles/focus = SubResource("StyleBoxFlat_1mjax")
-CheckBox/styles/hover = SubResource("StyleBoxEmpty_vsna7")
-CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_vsna7")
-CheckBox/styles/normal = SubResource("StyleBoxEmpty_vsna7")
-CheckBox/styles/pressed = SubResource("StyleBoxEmpty_vsna7")
 HSlider/icons/grabber = ExtResource("4_x22y6")
 HSlider/icons/grabber_highlight = ExtResource("4_x22y6")
 HSlider/icons/tick = SubResource("CompressedTexture2D_vfxh0")
@@ -328,4 +277,4 @@ VSlider/icons/grabber = ExtResource("4_x22y6")
 VSlider/icons/grabber_highlight = ExtResource("4_x22y6")
 VSlider/styles/grabber_area = SubResource("StyleBoxFlat_bgc0d")
 VSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_be3v7")
-VSlider/styles/slider = SubResource("StyleBoxFlat_m62f8")
+VSlider/styles/slider = SubResource("StyleBoxFlat_adw0n")

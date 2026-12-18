@@ -167,6 +167,8 @@ func load_game() -> void:
 
 func reset_save() -> void: 
 	#reset variables to default values
+	print("resetting values")
+	
 	inventory_fish = { }
 	display_fish = []
 	timer_settings = {"study": 25, "short_break": 5, "long_break":15}
@@ -189,6 +191,7 @@ signal fish_caught(fish_name: String, is_new: bool)
 func caught_fish(fish: String, new_fish: bool):
 	if new_fish:
 		inventory_fish[fish] = [1, 0, 0]
+		display_fish.append(fish)
 		
 	else:
 		inventory_fish[fish][0] += 1 

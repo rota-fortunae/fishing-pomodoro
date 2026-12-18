@@ -9,12 +9,12 @@ extends Control
 @onready var despawn_area = 5000 # remove fish if each has less than this
 
 
-func flatten_fish():
-	for i in inventory_fish.keys():
-		
-		for j in 3:
-			for x in range(int(inventory_fish[i][j])):
-				possible_fish_list.append([i, j])
+#func flatten_fish(): #this is depricated after i made display_fish
+#	for i in inventory_fish.keys():
+#		
+#		for j in 3:
+#			for x in range(int(inventory_fish[i][j])):
+#				possible_fish_list.append([i, j])
 
 func fill_aquarium() -> void:
 	var window = get_viewport_rect().size
@@ -31,8 +31,14 @@ func _ready() -> void:
 	$RightWall.position.x = get_viewport_rect().size.x - 3
 	$TankFloor.position.y = get_viewport_rect().size.y - 12
 	
-	flatten_fish()
+	for i in Globals.display_fish:
+		flatten_fish(i)
+		
 	fill_aquarium()
+	
+func flatten_fish(fish_name):
+	for i in range(inventory_fish[fish_name][0]):
+		possible_fish_list.append(fish_name)
 
 func _on_window_resized() -> void:
 	$RightWall.position.x = get_viewport_rect().size.x - 3
@@ -75,7 +81,7 @@ func get_random_fish():
 	var index = randi_range(0, possible_fish_list.size() - 1)
 	var f = possible_fish_list.pop_at(index)
 	current_fish_list.append(f)  
-	return f[0]
+	return f
 
 func despawn_one_fish():
 	var ind = 0
