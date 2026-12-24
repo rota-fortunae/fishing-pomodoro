@@ -3,6 +3,9 @@ extends TextureRect
 @export var fish_name = "flounder"
 @export var fish_number = 1
 
+signal fish_selected(name: String)
+signal fish_unselected(name:String)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var fish = load("res://art/fish/"+fish_name+".png")
@@ -19,6 +22,9 @@ func _process(delta: float) -> void:
 func change_label(num :String): 
 	$Label.text = num
 
-func disable_enable_fish(idk :bool):
-	$TextureRect.visible = idk
-	
+
+func _on_texture_button_toggled(toggled_on: bool) -> void:
+	if toggled_on: 
+		fish_selected.emit(fish_name)
+	else:
+		fish_unselected.emit(fish_name)

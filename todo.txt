@@ -5,7 +5,6 @@ diffrentiate between reg fish, crawler, and stationary
 should fish be capable of drifting up and down? 
 also fish could change directions randomly, even when not on wall
 
-menu / setting scene-- make it look like a book??? 
 fish - inventory (select multiple) 
 	can choose to sell, display, hide, or combine?
 	

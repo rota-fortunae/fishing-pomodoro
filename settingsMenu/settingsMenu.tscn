@@ -312,6 +312,8 @@ texture_pressed = SubResource("ImageTexture_xs4pv")
 texture_hover = SubResource("ImageTexture_7nm3m")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="fish_selected" from="Fish/ScrollContainer/GridContainer/InventoryFishDisplay" to="Fish" method="_on_inventory_fish_display_fish_selected"]
+[connection signal="fish_unselected" from="Fish/ScrollContainer/GridContainer/InventoryFishDisplay" to="Fish" method="_on_inventory_fish_display_fish_unselected"]
 [connection signal="pressed" from="Fish/SellFishAll" to="Fish" method="_on_sell_fish_button_pressed"]
 [connection signal="drag_ended" from="Settings/Container/MasterAudioSlider" to="Settings" method="_on_master_audio_slider_drag_ended"]
 [connection signal="drag_ended" from="Settings/Container/SfxSlider" to="Settings" method="_on_sfx_slider_drag_ended"]

@@ -31,7 +31,6 @@ func _on_sfx_slider_drag_ended(value_changed: bool) -> void:
 func _on_music_slider_drag_ended(value_changed: bool) -> void:
 	Globals.music = int($Container/MusicSlider.value)
 
-
 func _on_work_spin_value_changed(value: float) -> void:
 	Globals.timer_settings["study"] = int(value)
 

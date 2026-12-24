@@ -55,3 +55,5 @@ offset_bottom = 6.0
 mouse_filter = 2
 texture = ExtResource("6_r1egb")
 stretch_mode = 2
+
+[connection signal="toggled" from="TextureButton" to="." method="_on_texture_button_toggled"]
