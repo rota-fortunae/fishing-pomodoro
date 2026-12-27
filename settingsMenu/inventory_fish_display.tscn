@@ -43,7 +43,7 @@ label_settings = SubResource("LabelSettings_6tsua")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=832194165]
+[node name="X" type="TextureRect" parent="." unique_id=832194165]
 visible = false
 custom_maximum_size = Vector2(5, 5)
 clip_contents = true

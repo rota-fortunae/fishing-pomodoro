@@ -8,17 +8,17 @@ func _ready() -> void:
 func _on_fish_caught(fish: String, new_fish: bool) -> void:
 	$FishedScreen.visible = true
 	$Surprise.visible = true
-	print("IM MAKING IT VISIBLE AHHHH ")
+	#print("IM MAKING IT VISIBLE AHHHH ")
 	$Surprise/NewSticker.visible = new_fish
 	$Surprise/FishSprite.texture = load("res://art/fish/" + fish + ".png")
 	$Surprise/FishName.text = fish.replace("_", " ")
 
 	await Globals.any_key_pressed
-	print("keypressed")
+	#print("keypressed")
 	
 	$FishedScreen.visible = false
 	$Surprise.visible = false
 	
 func _on_menu_button_pressed() -> void:
-	print("triggered")
+	#print("triggered")
 	Globals.open_menu()

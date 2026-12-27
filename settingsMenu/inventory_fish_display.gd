@@ -2,9 +2,10 @@ extends TextureRect
 
 @export var fish_name = "flounder"
 @export var fish_number = 1
+@export var fish_visible = true
 
-signal fish_selected(name: String)
-signal fish_unselected(name:String)
+signal fish_selected(fish_name)
+signal fish_unselected(fish_name)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,6 +15,7 @@ func _ready() -> void:
 	$FishSprite.region_enabled = true
 	$FishSprite.region_rect = Rect2(fish_size.x-16, fish_size.y/2-8, 16, 16)
 	change_label(str(int(fish_number)))
+	$X.visible = fish_visible
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -21,10 +23,12 @@ func _process(delta: float) -> void:
 
 func change_label(num :String): 
 	$Label.text = num
-
-
+	
 func _on_texture_button_toggled(toggled_on: bool) -> void:
+	
 	if toggled_on: 
-		fish_selected.emit(fish_name)
+		print("AHHHHH selected")
+		fish_selected.emit()
 	else:
-		fish_unselected.emit(fish_name)
+		fish_unselected.emit()
+		print("AHHHHH unselected")

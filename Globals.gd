@@ -198,19 +198,19 @@ func caught_fish(fish: String, new_fish: bool):
 	
 	fishing_streak += 1
 
-	print(inventory_fish)
+	#print(inventory_fish)
 	fish_caught.emit(fish, new_fish)
 
 
 
 func switch_to_aquarium(PomodoroTimer: Control):
-	print("aquariuming")
+	#print("aquariuming")
 	settings_menu.visible = false
 	get_tree().change_scene_to_file("res://aquarium/Aquarium.tscn")
 	
 
 func switch_to_fishing(PomodoroTimer: Control):
-	print("fishinging")
+	#print("fishinging")
 	get_tree().change_scene_to_file("res://fishing/fishing.tscn")
 
 	

@@ -65,7 +65,7 @@ func spawn_one_fish(fish_name : String):
 
 	#spawnposition varied on y axis and confined to border on right x axis
 	fish.position = Vector2(window.x - 4 - sprite_size.x, randi_range(6 + sprite_size.y, window.y - sprite_size.y - 13))
-	print(str(fish.position) + "is the position of the fish ") 
+	#print(str(fish.position) + "is the position of the fish ") 
 	
 	#randomized speed (varies in 20% in either direction)
 	fish.speed = randi_range(Globals.fish_speed - int(Globals.fish_speed /5), Globals.fish_speed + int(Globals.fish_speed /5))

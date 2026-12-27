@@ -8,6 +8,8 @@ also fish could change directions randomly, even when not on wall
 fish - inventory (select multiple) 
 	can choose to sell, display, hide, or combine?
 	
+fish selection is currently broken 
+	
 shop 
 ADD CURRENCY? MICROTRANSACTIONS? 
 
@@ -31,3 +33,8 @@ fix the fishing noises they sound bad
 line cast noise
 reel in cast noise
 page flip for opening the menu
+
+
+added fish
+favia_moon_coral
+yellow_tube_sponge

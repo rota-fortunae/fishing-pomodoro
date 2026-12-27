@@ -37,7 +37,7 @@ func start_fishing():
 	
 	for i in range(fish_difficulty):
 		arrow_list.append(directions[randi_range(1, 4)])
-	print(arrow_list)
+	#print(arrow_list)
 	
 	for arrow_index in range(arrow_list.size()):
 		var new_sprite = Sprite2D.new()
