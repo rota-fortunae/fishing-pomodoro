@@ -4,8 +4,7 @@ extends TextureRect
 @export var fish_number = 1
 @export var fish_visible = true
 
-signal fish_selected(fish_name)
-signal fish_unselected(fish_name)
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,6 +16,7 @@ func _ready() -> void:
 	change_label(str(int(fish_number)))
 	$X.visible = fish_visible
 	
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -27,8 +27,7 @@ func change_label(num :String):
 func _on_texture_button_toggled(toggled_on: bool) -> void:
 	
 	if toggled_on: 
-		print("AHHHHH selected")
-		fish_selected.emit()
+		Globals.selected_fish.append(fish_name)
 	else:
-		fish_unselected.emit()
-		print("AHHHHH unselected")
+		Globals.selected_fish.remove_at(Globals.selected_fish.find(fish_name))
+	print("changed"+ str(Globals.selected_fish))

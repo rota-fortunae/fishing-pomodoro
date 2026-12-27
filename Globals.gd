@@ -22,6 +22,8 @@ extends Node2D
 @onready var fish_speed: int = 50
 @onready var spawn_rate: int = 50
 
+@onready var selected_fish = []
+
 const POMODORO_SCENE = preload("res://pomodoro/pomodoro_timer.tscn")
 var pomodoro_timer :Control
 
