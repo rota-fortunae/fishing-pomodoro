@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://fw0urmphhqob" path="res://settingsMenu/inventory_fish_display.tscn" id="3_8vepe"]
 [ext_resource type="LabelSettings" uid="uid://bnnc7o5xr5ckx" path="res://settings_label.tres" id="4_5kigb"]
 [ext_resource type="Script" uid="uid://bciqq4ot23ch4" path="res://settingsMenu/settings.gd" id="4_86cnk"]
-[ext_resource type="AudioStream" uid="uid://ddusf1088qbj1" path="res://art/sound/coin.wav" id="4_758ag"]
 [ext_resource type="Theme" uid="uid://bhgq7kgqqt8ho" path="res://settings_theme.tres" id="5_5kigb"]
 [ext_resource type="Texture2D" uid="uid://bwu2risqbvvov" path="res://art/temp_note_shadow.png" id="5_7hdjn"]
 [ext_resource type="ButtonGroup" uid="uid://xlmkaxlt06o8" path="res://menu_button_group.tres" id="5_d4mmu"]
@@ -100,9 +99,6 @@ offset_bottom = 119.0
 scale = Vector2(0.2, 0.2)
 theme = ExtResource("5_5kigb")
 text = "sell all (0)"
-
-[node name="CoinSound" type="AudioStreamPlayer" parent="Fish/SellFishAll" unique_id=383687536]
-stream = ExtResource("4_758ag")
 
 [node name="HideFish" type="Button" parent="Fish" unique_id=1953674749]
 layout_mode = 0
@@ -313,7 +309,9 @@ texture_pressed = SubResource("ImageTexture_xs4pv")
 texture_hover = SubResource("ImageTexture_7nm3m")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
-[connection signal="pressed" from="Fish/SellFishAll" to="Fish" method="_on_sell_fish_button_pressed"]
+[connection signal="pressed" from="Fish/SellFishOne" to="Fish" method="_on_sell_fish_one_pressed"]
+[connection signal="pressed" from="Fish/SellFishAll" to="Fish" method="_on_sell_fish_all_pressed"]
+[connection signal="pressed" from="Fish/HideFish" to="Fish" method="_on_hide_fish_pressed"]
 [connection signal="drag_ended" from="Settings/Container/MasterAudioSlider" to="Settings" method="_on_master_audio_slider_drag_ended"]
 [connection signal="drag_ended" from="Settings/Container/SfxSlider" to="Settings" method="_on_sfx_slider_drag_ended"]
 [connection signal="drag_ended" from="Settings/Container/MusicSlider" to="Settings" method="_on_music_slider_drag_ended"]

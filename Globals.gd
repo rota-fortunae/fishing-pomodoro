@@ -2,27 +2,28 @@ extends Node2D
 
 @export var saving = false
 
-# "name": [regular, gold, shiny]
+# "name": [regular]
 #@onready var inventory_fish = {
 	#
 #}
 
-@onready var inventory_fish = { }
-@onready var display_fish = []
-@onready var timer_settings = {"study": 25, "short_break": 5, "long_break":15}
-@onready var window_size: Vector2i = Vector2i(640, 640)
-@onready var fishing_streak = 0
-@onready var window_position = Vector2i(0,0)
+var inventory_fish = { }
+var display_fish = []
+var timer_settings = {"study": 25, "short_break": 5, "long_break":15}
+var window_size: Vector2i = Vector2i(640, 640)
+var fishing_streak = 0
+var window_position = Vector2i(0,0)
 
-@onready var fullscreen: bool = false
-@onready var on_top: bool = false
-@onready var sfx: int = 100
-@onready var music: int = 100
-@onready var master_audio: int = 100
-@onready var fish_speed: int = 50
-@onready var spawn_rate: int = 50
+var fullscreen: bool = false
+var on_top: bool = false
+var sfx: int = 100
+var music: int = 100
+var master_audio: int = 100
+var fish_speed: int = 50
+var spawn_rate: int = 50
+var coins: int = 0
 
-@onready var selected_fish = []
+var selected_fish = []
 
 const POMODORO_SCENE = preload("res://pomodoro/pomodoro_timer.tscn")
 var pomodoro_timer :Control
@@ -30,7 +31,7 @@ var pomodoro_timer :Control
 const MENU_SCENE = preload("res://settingsMenu/settingsMenu.tscn")
 var settings_menu :Control 
 
-@onready var settings_dict = {
+var settings_dict = {
 	"fullscreen": fullscreen,
 	"on_top": on_top,
 	"sfx": sfx, 
@@ -41,7 +42,7 @@ var settings_menu :Control
 	"timer_settings": timer_settings,
 }
 
-@onready var save_dict = {
+var save_dict = {
 	"inventory_fish": inventory_fish,
 	"display_fish":display_fish,
 	"window_size": window_size,
@@ -192,7 +193,7 @@ signal fish_caught(fish_name: String, is_new: bool)
 
 func caught_fish(fish: String, new_fish: bool):
 	if new_fish:
-		inventory_fish[fish] = [1, 0, 0]
+		inventory_fish[fish] = [1]
 		display_fish.append(fish)
 		
 	else:
@@ -209,11 +210,28 @@ func switch_to_aquarium(PomodoroTimer: Control):
 	#print("aquariuming")
 	settings_menu.visible = false
 	get_tree().change_scene_to_file("res://aquarium/Aquarium.tscn")
-	
+
 
 func switch_to_fishing(PomodoroTimer: Control):
 	#print("fishinging")
 	get_tree().change_scene_to_file("res://fishing/fishing.tscn")
 
-	
-	
+func sell_one_fish():
+	print("sell_one_fish")
+	for f in selected_fish:
+		print("remove 1 "+ f)
+		if inventory_fish[f][0] < 2:
+			print("deleted "+ f)
+			inventory_fish.erase(f)
+		else:
+			inventory_fish[f][0]-=1
+		coins += 1 
+	selected_fish = []
+
+func sell_all_fish():
+	print("sell_all_fish")
+	for f in selected_fish:
+		print("deleted all"+ f)
+		coins += inventory_fish[f][0]
+		inventory_fish.erase(f)
+	selected_fish = []

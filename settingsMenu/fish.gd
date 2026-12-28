@@ -12,21 +12,20 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
-func _on_sell_fish_button_pressed() -> void:
-	$SellFishOne/CoinSound.play()
-	
-
-#on sell_button click:
-# - loop selected_fish:
-#	 - FISH blue rect off
-#	 - modify globals.inventory_fish & display_fish 
-#- selected_fish_count = 0
-#- selected_fish = []
-
-
 	
 func update_fish_label():
 	$SellFishOne.text = "sell one ("+str(selected_fish_count)+")"
 	$SellFishAll.text = "sell all ("+str(selected_fish_count)+")"
 	$HideFish.text = "hide ("+str(selected_fish_count)+")"
+
+
+func _on_sell_fish_one_pressed() -> void:
+	Globals.sell_one_fish()
+	$"..".fill_fish()
+
+func _on_sell_fish_all_pressed() -> void:
+	Globals.sell_all_fish()
+	$"..".fill_fish()
+	
+func _on_hide_fish_pressed() -> void:
+	pass # Replace with function body.
