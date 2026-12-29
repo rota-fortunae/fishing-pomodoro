@@ -90,10 +90,10 @@ func go_fishing():
 		
 
 func select_fish(difficulty):
-	var trash = ["seaweed"]
-	var basic = ["butterfish", "brook_trout", "coral_trout", "regal_blue_tang", "flounder", "koi"]
-	var uncommon = ["moon_jellyfish", "horseshoe_crab", "humuhumunukunukuapua'a", "spotted_eagle_ray", "sockeye_salmon", "swordfish"]
-	var legendary = ["leafy_seadragon", "deep_sea_isopod", "sunfish", "sea_bunny"]
+	var trash = Globals.trash
+	var basic = Globals.basic
+	var uncommon = Globals.uncommon
+	var legendary = Globals.legendary
 	
 	if difficulty < 8:
 		if randi_range(1,10) == 5:

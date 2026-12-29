@@ -31,3 +31,4 @@ func _on_texture_button_toggled(toggled_on: bool) -> void:
 	else:
 		Globals.selected_fish.remove_at(Globals.selected_fish.find(fish_name))
 	print("changed"+ str(Globals.selected_fish))
+	$"../../..".update_fish_label()

@@ -23,7 +23,13 @@ var fish_speed: int = 50
 var spawn_rate: int = 50
 var coins: int = 0
 
+#TODO: custom fish? would have to chose a new rarity for them or smth
+
 var selected_fish = []
+var trash = ["seaweed"]
+var basic = ["butterfish", "brook_trout", "coral_trout", "regal_blue_tang", "flounder", "koi"]
+var uncommon = ["moon_jellyfish", "horseshoe_crab", "humuhumunukunukuapua'a", "spotted_eagle_ray", "sockeye_salmon", "swordfish", "yellow_sea_sponge"]
+var legendary = ["leafy_seadragon", "deep_sea_isopod", "sunfish", "sea_bunny", "favia_moon_coral"]
 
 const POMODORO_SCENE = preload("res://pomodoro/pomodoro_timer.tscn")
 var pomodoro_timer :Control
@@ -49,7 +55,7 @@ var save_dict = {
 	"window_position": window_position, 
 	"fishing_streak": fishing_streak, 
 	"settings_dict": settings_dict,
-	
+	"coins":coins,
 }
 
 
@@ -71,6 +77,7 @@ func _input(event: InputEvent) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+
 	get_tree().set_auto_accept_quit(false)
 	load_game()
 	
@@ -121,7 +128,8 @@ func save_game() -> void:
 			"fish_speed": fish_speed,
 			"spawn_rate": spawn_rate,
 			"timer_settings": timer_settings
-		}
+		},
+		"coins": coins
 	}
 	
 	var save_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -167,6 +175,9 @@ func load_game() -> void:
 			fish_speed = int(s.get("fish_speed", fish_speed))
 			spawn_rate = int(s.get("spawn_rate", spawn_rate))
 			timer_settings = s.get("timer_settings", timer_settings)
+		
+		if saved_data.has("coins"):
+			coins = saved_data.get("coins", coins)
 
 func reset_save() -> void: 
 	#reset variables to default values
@@ -184,8 +195,9 @@ func reset_save() -> void:
 	sfx= 100
 	music= 100
 	master_audio= 100
-	fish_speed= 50
+	fish_speed= 25
 	spawn_rate= 50
+	coins = 0
 	save_game()
 
 
@@ -223,6 +235,7 @@ func sell_one_fish():
 		if inventory_fish[f][0] < 2:
 			print("deleted "+ f)
 			inventory_fish.erase(f)
+			display_fish.remove_at(display_fish.find(f))
 		else:
 			inventory_fish[f][0]-=1
 		coins += 1 
@@ -234,4 +247,6 @@ func sell_all_fish():
 		print("deleted all"+ f)
 		coins += inventory_fish[f][0]
 		inventory_fish.erase(f)
+		display_fish.remove_at(display_fish.find(f))
 	selected_fish = []
+	
