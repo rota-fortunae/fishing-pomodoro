@@ -18,7 +18,7 @@ func fill_fish():
 		var fish = load("res://settingsMenu/inventory_fish_display.tscn").instantiate()
 		fish.fish_name = fish_name
 		fish.fish_number = fish_list[fish_name][0]
-		fish.fish_visible = (fish in Globals.display_fish)
+		fish.fish_visible = (fish_name in Globals.display_fish)
 		
 		fish_grid.add_child(fish)
 	

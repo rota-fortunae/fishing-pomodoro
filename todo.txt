@@ -7,7 +7,7 @@ also fish could change directions randomly, even when not on wall
 
 	
 shop 
-make coins visible
+make coins displayed
 
 extra setting: position of the timer label? 
 

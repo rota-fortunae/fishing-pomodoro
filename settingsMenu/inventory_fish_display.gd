@@ -14,7 +14,7 @@ func _ready() -> void:
 	$FishSprite.region_enabled = true
 	$FishSprite.region_rect = Rect2(fish_size.x-16, fish_size.y/2-8, 16, 16)
 	change_label(str(int(fish_number)))
-	$X.visible = fish_visible
+	$X.visible = not fish_visible
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
