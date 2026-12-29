@@ -74,6 +74,13 @@ func spawn_one_fish(fish_name : String):
 	
 	fish.name = fish_name
 	
+	if fish_name in Globals.stationary:
+		fish.type = "stationary"
+	elif fish_name in Globals.crawl:
+		fish.type = "crawl"
+	else:
+		fish.type = "swim"
+	
 	fish_nodes.append(fish)
 	add_child(fish)
 	

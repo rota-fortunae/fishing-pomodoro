@@ -1,3 +1,5 @@
+three types of fish, use statemachines? 
+
 sunfish error still there
 fish are more dense in the top square
 fish spawn or dont get cut off before their fins go over the tank edge

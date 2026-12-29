@@ -25,11 +25,15 @@ var coins: int = 0
 
 #TODO: custom fish? would have to chose a new rarity for them or smth
 
+#these don't need to be saved unless you add customs later
 var selected_fish = []
 var trash = ["seaweed"]
 var basic = ["butterfish", "brook_trout", "coral_trout", "regal_blue_tang", "flounder", "koi"]
 var uncommon = ["moon_jellyfish", "horseshoe_crab", "humuhumunukunukuapua'a", "spotted_eagle_ray", "sockeye_salmon", "swordfish", "yellow_sea_sponge"]
 var legendary = ["leafy_seadragon", "deep_sea_isopod", "sunfish", "sea_bunny", "favia_moon_coral"]
+var stationary = ["seaweed", "yellow_sea_sponge", "favia_moon_coral"]
+var crawl = ["deep_sea_isopod", "horseshoe_crab", "sea_bunny"]
+
 
 const POMODORO_SCENE = preload("res://pomodoro/pomodoro_timer.tscn")
 var pomodoro_timer :Control
