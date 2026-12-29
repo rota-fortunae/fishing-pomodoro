@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 func update_fish_label():
 	$SellFishOne.text = "sell one ("+str(len(Globals.selected_fish))+")"
 	$SellFishAll.text = "sell all ("+str(len(Globals.selected_fish))+")"
-	$HideFish.text = "hide ("+str(len(Globals.selected_fish))+")"
+	$HideFish.text = "toggle visibility ("+str(len(Globals.selected_fish))+")"
 
 
 func _on_sell_fish_one_pressed() -> void:
@@ -25,7 +25,13 @@ func _on_sell_fish_all_pressed() -> void:
 	update_fish_label()
 	
 func _on_hide_fish_pressed() -> void:
-	pass
-	#for f in Globals.selected_fish:
+	var display_fish = Globals.display_fish
+	for f in Globals.selected_fish:
+		if f in display_fish:
+			display_fish.remove_at(display_fish.find(f))
+		else:
+			display_fish.append(f)
+	$"..".fill_fish()
+	update_fish_label()
 		
 		

@@ -24,7 +24,10 @@ func fill_fish():
 	
 
 func _on_exit_pressed() -> void:
+	Globals.selected_fish = []
+	$Fish.update_fish_label()
 	self.visible = false
+	
 	
 
 func _on_shop_tab_pressed() -> void:

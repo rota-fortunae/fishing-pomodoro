@@ -104,11 +104,11 @@ text = "sell all (0)"
 layout_mode = 0
 offset_left = 21.000002
 offset_top = 78.0
-offset_right = 98.0
+offset_right = 194.0
 offset_bottom = 119.0
 scale = Vector2(0.2, 0.2)
 theme = ExtResource("5_5kigb")
-text = "hide (0)"
+text = "toggle visibility (0)"
 
 [node name="Shop" type="Control" parent="." unique_id=1008674396]
 visible = false
