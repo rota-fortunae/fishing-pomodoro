@@ -5,20 +5,11 @@ diffrentiate between reg fish, crawler, and stationary
 should fish be capable of drifting up and down? 
 also fish could change directions randomly, even when not on wall
 
-fish - inventory (select multiple) 
-	can choose to sell, display, hide, or combine?
-	
-fish selection is currently broken 
 	
 shop 
-ADD CURRENCY? MICROTRANSACTIONS? 
+make coins visible
 
 extra setting: position of the timer label? 
-
-is it ok for the pomodoro timer to be mixels
-
-fish adjustment -- make them slow down near the walls of the tank 
-fish spawning comes from Globals.inventory_fish, make seperate list for enabled fish? dict? 
 
 additional sprites for fish that need them
 	seaweed, horseshoe crab
