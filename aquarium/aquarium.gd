@@ -63,9 +63,22 @@ func spawn_one_fish(fish_name : String):
 	
 	fish.visible = true
 
-	#spawnposition varied on y axis and confined to border on right x axis
-	fish.position = Vector2(window.x - 4 - sprite_size.x, randi_range(6 + sprite_size.y, window.y - sprite_size.y - 13))
-	#print(str(fish.position) + "is the position of the fish ") 
+	if fish_name in Globals.stationary:
+		fish.type = "stationary"
+	elif fish_name in Globals.crawl:
+		fish.type = "crawl"
+	else:
+		fish.type = "swim"
+		
+	if fish.type == "swim":
+		#spawnposition varied on y axis and confined to border on right x axis
+		fish.position = Vector2(window.x - 4 - sprite_size.x, randi_range(6 + sprite_size.y, window.y - sprite_size.y - 13))
+	elif fish.type == "crawl":
+		#spawnposition at bottom right corner
+		fish.position = Vector2(window.x - 4 - sprite_size.x/2, window.y - sprite_size.y/2 - 13)
+	else:
+		#spawn varied on x axis and on floor
+		fish.position = Vector2(randi_range(4+ sprite_size.x/2, window.x - 4 - sprite_size.x/2), window.y - sprite_size.y/2 - 13)
 	
 	#randomized speed (varies in 20% in either direction)
 	fish.speed = randi_range(Globals.fish_speed - int(Globals.fish_speed /5), Globals.fish_speed + int(Globals.fish_speed /5))
@@ -74,12 +87,7 @@ func spawn_one_fish(fish_name : String):
 	
 	fish.name = fish_name
 	
-	if fish_name in Globals.stationary:
-		fish.type = "stationary"
-	elif fish_name in Globals.crawl:
-		fish.type = "crawl"
-	else:
-		fish.type = "swim"
+	
 	
 	fish_nodes.append(fish)
 	add_child(fish)

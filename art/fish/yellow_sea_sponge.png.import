@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i5kurv6rixkf"
-path="res://.godot/imported/yellow_tube_sponge.png-014bf87fa2c483125a1f8236734553bc.ctex"
+path="res://.godot/imported/yellow_sea_sponge.png-333d03d39be7d7c1c534f5ba5364b098.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/fish/yellow_tube_sponge.png"
-dest_files=["res://.godot/imported/yellow_tube_sponge.png-014bf87fa2c483125a1f8236734553bc.ctex"]
+source_file="res://art/fish/yellow_sea_sponge.png"
+dest_files=["res://.godot/imported/yellow_sea_sponge.png-333d03d39be7d7c1c534f5ba5364b098.ctex"]
 
 [params]
 
