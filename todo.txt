@@ -14,8 +14,12 @@ make coins displayed
 extra setting: position of the timer label? 
 
 additional sprites for fish that need them
-	seaweed, horseshoe crab
-	manta ray if you have enough time (prob not)
+	horseshoe crab
+	
+	
+fix the animations they look bad
+and add a caught_fish animation 
+(animation should stretch with screen)
 	
 
 audio

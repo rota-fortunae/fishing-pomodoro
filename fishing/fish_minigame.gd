@@ -10,13 +10,6 @@ var arrow_list = []
 var fish_difficulty = 10
 
 func _ready() -> void:
-	#var trash = ["seaweed"]
-	#var basic = ["butterfish", "brook_trout", "coral_trout", "regal_blue_tang", "flounder", "koi"]
-	#var uncommon = ["moon_jellyfish", "horseshoe_crab", "humuhumunukunukuapua'a", "spotted_eagle_ray", "sockeye_salmon", "swordfish"]
-	#var legendary = ["leafy_seadragon", "deep_sea_isopod", "sunfish", "sea_bunny"]
-	#for i in trash+basic+uncommon+legendary:
-		#Globals.caught_fish(i, true)
-	
 	pass
 
 func _process(delta: float) -> void:
@@ -26,7 +19,9 @@ func _process(delta: float) -> void:
 		
 	if not fishing && Input.is_action_just_pressed("up"):
 		fishing = true
+		$CanvasLayer.cast_animation()
 		start_fishing()
+		
 		
 	
 func start_fishing():
@@ -77,16 +72,20 @@ func go_fishing():
 				for i in range (len(arrow_list)):
 					arrow_list.pop_at(0)
 					sprite_list.pop_at(0).queue_free()
+				$CanvasLayer.reel_in_animation()
+				
 
 	elif arrow_list.size() == 0: # won game
 		
 		$AudioStreamPlayer.stream=load("res://art/sound/reel_up.wav")
 		$AudioStreamPlayer.play()
 		
+		
 		fishing = false
 		var newfish = select_fish(fish_difficulty)
 		
 		Globals.caught_fish(newfish, (newfish not in Globals.inventory_fish.keys()))
+		$CanvasLayer.reel_in_animation()
 		
 
 func select_fish(difficulty):
@@ -108,3 +107,4 @@ func select_fish(difficulty):
 			return trash[randi_range(0,trash.size()-1)]
 		else:
 			return legendary[randi_range(0, legendary.size()-1)]
+			
