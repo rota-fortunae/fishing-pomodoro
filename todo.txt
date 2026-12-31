@@ -1,26 +1,13 @@
-three types of fish, use statemachines? 
-
-sunfish error still there
-fish are more dense in the top square
-fish spawn or dont get cut off before their fins go over the tank edge
-diffrentiate between reg fish, crawler, and stationary 
-should fish be capable of drifting up and down? 
-also fish could change directions randomly, even when not on wall
-
 	
 shop 
-make coins displayed
 
 extra setting: position of the timer label? 
 
 additional sprites for fish that need them
 	horseshoe crab
 	
-	
 fix the animations they look bad
 and add a caught_fish animation 
-(animation should stretch with screen)
-	
 
 audio
 beep when pomodoro timer reaches 5 secs

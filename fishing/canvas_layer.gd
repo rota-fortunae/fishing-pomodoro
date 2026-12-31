@@ -38,7 +38,7 @@ func cast_animation():
 func reel_in_animation():
 	var bobber_tween = create_tween()
 	bobber_tween.set_ease(Tween.EASE_OUT)
-	bobber_tween.tween_property($Bobber, "position", Vector2(50, 23), 0.4)
+	bobber_tween.tween_property($Bobber, "position", Vector2(43,13), 0.4)
 		
 func caught_fish_animation():
 	pass #TODO add this later

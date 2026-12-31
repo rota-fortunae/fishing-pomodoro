@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://fw0urmphhqob"]
 
 [ext_resource type="Texture2D" uid="uid://duhb2cxpdwpv" path="res://art/fish_book_frame.png" id="1_ajynq"]
+[ext_resource type="Shader" uid="uid://bkw5ykaj8yibv" path="res://settingsMenu/inventory_fish_display.gdshader" id="1_nqlgl"]
 [ext_resource type="Texture2D" uid="uid://cnkascgjnufrr" path="res://art/fish/sockeye_salmon.png" id="2_bf1wy"]
 [ext_resource type="Script" uid="uid://yqd6cq81s682" path="res://settingsMenu/inventory_fish_display.gd" id="2_r1egb"]
 [ext_resource type="Texture2D" uid="uid://dbfhymm8bwpia" path="res://art/highlight_rect.png" id="3_r1egb"]
 [ext_resource type="FontFile" uid="uid://cs8us738dhk7f" path="res://art/TinyUnicode.ttf" id="4_nqlgl"]
 [ext_resource type="Texture2D" uid="uid://c3nxwfsio0fhw" path="res://art/small_x.png" id="6_r1egb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ac6s"]
+shader = ExtResource("1_nqlgl")
 
 [sub_resource type="LabelSettings" id="LabelSettings_6tsua"]
 line_spacing = 2.0
@@ -13,6 +17,7 @@ font = ExtResource("4_nqlgl")
 font_color = Color(0.18039216, 0.14509805, 0.3372549, 1)
 
 [node name="InventoryFishDisplay" type="TextureRect" unique_id=453920416]
+material = SubResource("ShaderMaterial_6ac6s")
 texture = ExtResource("1_ajynq")
 script = ExtResource("2_r1egb")
 

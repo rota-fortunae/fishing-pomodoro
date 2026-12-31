@@ -14,9 +14,11 @@ var target = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-	#print("left wall:" + str($"../LeftWall".position))
-	#print("right wall:" + str($"../RightWall".position))
+	get_tree().root.size_changed.connect(_on_window_resized)
+
+func _on_window_resized():
+	if type != "swim":
+		position.y = get_window().get_viewport().get_visible_rect().size.y - $CollisionShape2D.shape.size.y/2 - 13
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

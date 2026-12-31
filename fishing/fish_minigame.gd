@@ -80,7 +80,7 @@ func go_fishing():
 
 	elif arrow_list.size() == 0: # won game
 		
-		$AudioStreamPlayer.stream=load("res://art/sound/reel_up.wav")
+		$AudioStreamPlayer.stream=load("res://art/sound/reel_up.mp3")
 		$AudioStreamPlayer.play()
 		
 		

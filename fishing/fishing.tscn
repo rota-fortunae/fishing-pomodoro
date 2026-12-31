@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bjtvajey85ywi" path="res://art/black_square.png" id="4_4r7pl"]
 [ext_resource type="Theme" uid="uid://bhgq7kgqqt8ho" path="res://settings_theme.tres" id="4_khi3d"]
 [ext_resource type="Texture2D" uid="uid://cjw7j6dsa6rrx" path="res://art/test_surprise.png" id="5_7tvle"]
+[ext_resource type="FontFile" uid="uid://cs8us738dhk7f" path="res://art/TinyUnicode.ttf" id="5_ubjn2"]
 [ext_resource type="Texture2D" uid="uid://m6xcw0ytqhhg" path="res://art/new_sign.png" id="6_khi3d"]
 [ext_resource type="Texture2D" uid="uid://driwnbx7pkv3a" path="res://art/book_icon_closed.png" id="7_7tvle"]
 [ext_resource type="Shader" uid="uid://cimyog6cr8wpl" path="res://art/outline.gdshader" id="7_42ve5"]
@@ -62,13 +63,17 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=430955176]
-offset_left = 24.0
-offset_top = 3.0
-offset_right = 87.0
-offset_bottom = 26.0
+offset_left = 3.0
+offset_top = -2.0
+offset_right = 66.0
+offset_bottom = 21.0
 theme = ExtResource("4_khi3d")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_ubjn2")
+theme_override_font_sizes/font_size = 16
 text = "Fishing Streak:"
-label_settings = ExtResource("9_sqpqj")
 script = ExtResource("10_7nlyu")
 
 [node name="FishedScreen" type="TextureRect" parent="CanvasLayer" unique_id=1194581863]
@@ -101,14 +106,14 @@ texture_hover = ExtResource("8_khi3d")
 
 [node name="Line2D" type="Line2D" parent="CanvasLayer" unique_id=347245557]
 position = Vector2(96, 66)
-points = PackedVector2Array(50, 25)
+points = PackedVector2Array(43, 12)
 width = 1.0
 script = ExtResource("14_7tvle")
 
 [node name="Bobber" type="Sprite2D" parent="CanvasLayer" unique_id=1277371703]
-position = Vector2(50, 23)
+position = Vector2(43, 14)
 texture = ExtResource("13_4r7pl")
-offset = Vector2(0, 3)
+offset = Vector2(0, 0.5)
 
 [node name="Shadow" type="ColorRect" parent="CanvasLayer" unique_id=57388232]
 visible = false
