@@ -11,6 +11,7 @@ var fish_difficulty = 10
 
 func _ready() -> void:
 	get_tree().root.size_changed.connect(_on_window_resized)
+	$CanvasLayer/MenuButton.position.y = get_viewport().get_visible_rect().size.y-25
 
 func _on_window_resized():
 	$CanvasLayer/Shadow.size = get_window().get_viewport().get_visible_rect().size
