@@ -16,6 +16,8 @@ extra setting: position of the timer label?
 additional sprites for fish that need them
 	horseshoe crab
 	
+move settings button to bottom right 
+Shadow doesn't scale with window 
 	
 fix the animations they look bad
 and add a caught_fish animation 

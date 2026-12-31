@@ -31,6 +31,8 @@ func _on_hide_fish_pressed() -> void:
 			display_fish.remove_at(display_fish.find(f))
 		else:
 			display_fish.append(f)
+	Globals.selected_fish = []
+	
 	$"..".fill_fish()
 	update_fish_label()
 		

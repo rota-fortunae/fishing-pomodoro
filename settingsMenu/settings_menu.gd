@@ -2,7 +2,9 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$GlobalShadow.size = get_window().get_viewport().get_visible_rect().size
 	fill_fish()
+	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -50,3 +52,7 @@ func _on_settings_tab_pressed() -> void:
 
 func _on_visibility_changed() -> void:
 	fill_fish()
+
+
+func _on_shop_visibility_changed() -> void:
+	pass # Replace with function body.

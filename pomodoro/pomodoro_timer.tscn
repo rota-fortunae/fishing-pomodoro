@@ -26,6 +26,7 @@ grow_vertical = 0
 script = ExtResource("1_a33j8")
 
 [node name="Label" type="Label" parent="." unique_id=1880211041]
+use_parent_material = true
 layout_mode = 0
 offset_left = -104.0
 offset_top = -108.0
@@ -35,6 +36,7 @@ text = "67:67"
 label_settings = SubResource("LabelSettings_q4hfg")
 
 [node name="Play" type="TextureButton" parent="." unique_id=1633183357]
+use_parent_material = true
 layout_mode = 0
 offset_left = -94.0
 offset_top = -61.0
@@ -45,6 +47,7 @@ texture_normal = ExtResource("2_a33j8")
 texture_pressed = ExtResource("3_0rmd6")
 
 [node name="Skip" type="TextureButton" parent="." unique_id=771974177]
+use_parent_material = true
 layout_mode = 0
 offset_left = -51.0
 offset_top = -61.0
@@ -56,6 +59,7 @@ texture_pressed = ExtResource("4_fd7xy")
 [node name="Timer" type="Timer" parent="." unique_id=1093827956]
 
 [node name="RoundDisplay" type="Label" parent="." unique_id=1974768271]
+use_parent_material = true
 layout_mode = 0
 offset_left = -84.0
 offset_top = -65.0

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bwu2risqbvvov" path="res://art/temp_note_shadow.png" id="5_7hdjn"]
 [ext_resource type="ButtonGroup" uid="uid://xlmkaxlt06o8" path="res://menu_button_group.tres" id="5_d4mmu"]
 [ext_resource type="Texture2D" uid="uid://cxn8f3v6u8kxn" path="res://art/right_arrow.png" id="6_6tsua"]
+[ext_resource type="Script" uid="uid://ccspwenfhqt8c" path="res://settingsMenu/shop.gd" id="6_be3v7"]
 [ext_resource type="FontFile" uid="uid://b4xurvsmxnqii" path="res://art/Mansalva-Regular.ttf" id="9_be3v7"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_7hdjn"]
@@ -39,6 +40,15 @@ grow_vertical = 2
 theme = ExtResource("5_5kigb")
 script = ExtResource("1_d4mmu")
 
+[node name="GlobalShadow" type="ColorRect" parent="." unique_id=1100569172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.69411767)
+
 [node name="Background" type="TextureRect" parent="." unique_id=209899175]
 layout_mode = 1
 offset_left = -59.0
@@ -48,6 +58,7 @@ offset_bottom = 53.0
 texture = ExtResource("1_qfv5y")
 
 [node name="Fish" type="Control" parent="." unique_id=514652738]
+visible = false
 anchors_preset = 0
 offset_left = -18.0
 offset_top = -44.0
@@ -117,9 +128,18 @@ offset_left = -44.0
 offset_top = -43.0
 offset_right = -4.0
 offset_bottom = -3.0
+script = ExtResource("6_be3v7")
+
+[node name="CoinLabel" type="Label" parent="Shop" unique_id=1532146053]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -3.0
+offset_right = 36.0
+offset_bottom = 7.0
+theme = ExtResource("5_5kigb")
+text = "coins: 0"
 
 [node name="Settings" type="Control" parent="." unique_id=368662020]
-visible = false
 anchors_preset = 0
 offset_left = -57.0
 offset_top = -56.0
@@ -312,6 +332,7 @@ texture_hover = SubResource("ImageTexture_7nm3m")
 [connection signal="pressed" from="Fish/SellFishOne" to="Fish" method="_on_sell_fish_one_pressed"]
 [connection signal="pressed" from="Fish/SellFishAll" to="Fish" method="_on_sell_fish_all_pressed"]
 [connection signal="pressed" from="Fish/HideFish" to="Fish" method="_on_hide_fish_pressed"]
+[connection signal="visibility_changed" from="Shop" to="Shop" method="_on_visibility_changed"]
 [connection signal="drag_ended" from="Settings/Container/MasterAudioSlider" to="Settings" method="_on_master_audio_slider_drag_ended"]
 [connection signal="drag_ended" from="Settings/Container/SfxSlider" to="Settings" method="_on_sfx_slider_drag_ended"]
 [connection signal="drag_ended" from="Settings/Container/MusicSlider" to="Settings" method="_on_music_slider_drag_ended"]

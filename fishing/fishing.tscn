@@ -3,15 +3,16 @@
 [ext_resource type="Script" uid="uid://b6slsl75h651r" path="res://fishing/fish_minigame.gd" id="1_sqpqj"]
 [ext_resource type="Texture2D" uid="uid://dkv7y28qxcrcp" path="res://art/fishing_screen.png" id="3_78wfu"]
 [ext_resource type="Texture2D" uid="uid://bjtvajey85ywi" path="res://art/black_square.png" id="4_4r7pl"]
+[ext_resource type="Theme" uid="uid://bhgq7kgqqt8ho" path="res://settings_theme.tres" id="4_khi3d"]
 [ext_resource type="Texture2D" uid="uid://cjw7j6dsa6rrx" path="res://art/test_surprise.png" id="5_7tvle"]
 [ext_resource type="Texture2D" uid="uid://m6xcw0ytqhhg" path="res://art/new_sign.png" id="6_khi3d"]
+[ext_resource type="Texture2D" uid="uid://driwnbx7pkv3a" path="res://art/book_icon_closed.png" id="7_7tvle"]
 [ext_resource type="Shader" uid="uid://cimyog6cr8wpl" path="res://art/outline.gdshader" id="7_42ve5"]
+[ext_resource type="Texture2D" uid="uid://d0vco5tkjtlbc" path="res://art/book_icon_hover.png" id="8_khi3d"]
 [ext_resource type="LabelSettings" uid="uid://bkn2bfg2pvwmc" path="res://art/small_label_settings.tres" id="9_sqpqj"]
 [ext_resource type="Script" uid="uid://ba21ntmmdf3yd" path="res://fishing/label.gd" id="10_7nlyu"]
-[ext_resource type="Texture2D" uid="uid://cvkfviylpkf44" path="res://art/pause_button.png" id="11_4r7pl"]
 [ext_resource type="Script" uid="uid://cb1w4mp40cynw" path="res://fishing/canvas_layer.gd" id="11_78wfu"]
 [ext_resource type="Texture2D" uid="uid://b68o268yrql63" path="res://art/fish/sunfish.png" id="11_86gsk"]
-[ext_resource type="Texture2D" uid="uid://im4rhqjc21pl" path="res://art/skip_button.png" id="12_78wfu"]
 [ext_resource type="Texture2D" uid="uid://c6e8lrqwmshfh" path="res://art/bobber.png" id="13_4r7pl"]
 [ext_resource type="Script" uid="uid://bfiquudf5pdym" path="res://fishing/line_2d.gd" id="14_7tvle"]
 
@@ -60,11 +61,12 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=430955176]
-offset_left = 8.0
-offset_top = 6.0
-offset_right = 48.0
-offset_bottom = 29.0
-text = "Fishing Streak:"
+offset_left = 24.0
+offset_top = 5.0
+offset_right = 73.0
+offset_bottom = 28.0
+theme = ExtResource("4_khi3d")
+text = "fishing streak:"
 label_settings = ExtResource("9_sqpqj")
 script = ExtResource("10_7nlyu")
 
@@ -84,6 +86,33 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_4r7pl")
 expand_mode = 1
+
+[node name="MenuButton" type="TextureButton" parent="CanvasLayer" unique_id=281201727]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 20.0
+offset_bottom = 20.0
+texture_normal = ExtResource("7_7tvle")
+texture_pressed = ExtResource("8_khi3d")
+texture_hover = ExtResource("8_khi3d")
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer" unique_id=347245557]
+position = Vector2(96, 66)
+points = PackedVector2Array(50, 25)
+width = 1.0
+script = ExtResource("14_7tvle")
+
+[node name="Bobber" type="Sprite2D" parent="CanvasLayer" unique_id=1277371703]
+position = Vector2(50, 23)
+texture = ExtResource("13_4r7pl")
+offset = Vector2(0, 3)
+
+[node name="Shadow" type="ColorRect" parent="CanvasLayer" unique_id=57388232]
+visible = false
+offset_right = 4.4005227
+offset_bottom = 5.0986905
+scale = Vector2(61.356342, 53.54316)
+color = Color(0, 0, 0, 0.41960785)
 
 [node name="Surprise" type="TextureRect" parent="CanvasLayer" unique_id=114284675]
 visible = false
@@ -130,25 +159,6 @@ grow_vertical = 0
 text = "sunfish"
 label_settings = ExtResource("9_sqpqj")
 horizontal_alignment = 1
-
-[node name="MenuButton" type="TextureButton" parent="CanvasLayer" unique_id=281201727]
-offset_left = 8.0
-offset_top = 24.0
-offset_right = 24.0
-offset_bottom = 40.0
-texture_normal = ExtResource("11_4r7pl")
-texture_pressed = ExtResource("12_78wfu")
-
-[node name="Line2D" type="Line2D" parent="CanvasLayer" unique_id=347245557]
-position = Vector2(96, 66)
-points = PackedVector2Array(50, 25)
-width = 1.0
-script = ExtResource("14_7tvle")
-
-[node name="Bobber" type="Sprite2D" parent="CanvasLayer" unique_id=1277371703]
-position = Vector2(50, 23)
-texture = ExtResource("13_4r7pl")
-offset = Vector2(0, 3)
 
 [node name="ArrowLayer" type="CanvasLayer" parent="." unique_id=2104370859]
 follow_viewport_enabled = true

@@ -8,20 +8,25 @@ func _ready() -> void:
 func _on_fish_caught(fish: String, new_fish: bool) -> void:
 	$FishedScreen.visible = true
 	$Surprise.visible = true
-	#print("IM MAKING IT VISIBLE AHHHH ")
 	$Surprise/NewSticker.visible = new_fish
 	$Surprise/FishSprite.texture = load("res://art/fish/" + fish + ".png")
 	$Surprise/FishName.text = fish.replace("_", " ")
-
+	
+	$Shadow.size = get_window().get_viewport().get_visible_rect().size
+	$Shadow.visible = true
+	
 	await Globals.any_key_pressed
 	#print("keypressed")
 	
+	$Shadow.visible = false
 	$FishedScreen.visible = false
 	$Surprise.visible = false
 	
 func _on_menu_button_pressed() -> void:
 	#print("triggered")
+
 	Globals.open_menu()
+	
 	
 func cast_animation():
 	var bobber_tween = create_tween()
