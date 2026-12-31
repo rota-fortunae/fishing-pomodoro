@@ -30,7 +30,7 @@ On the first tab with the fish icon, you can toggle the visibility of fish or se
 
 ![toggle fish demo](demo_images/toggle_fish.gif)
 
-Switch menu pages by clicking the tabs on the right. 
+Switch menu pages by clicking the tabs on the right. (hint: you can highlight numbers in the settings page and change them by typing)
 ![menu showcase](demo_images/menu_showcase.png)
 
 ## Planned features:
