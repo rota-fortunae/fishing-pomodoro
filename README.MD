@@ -33,6 +33,13 @@ On the first tab with the fish icon, you can toggle the visibility of fish or se
 Switch menu pages by clicking the tabs on the right. (hint: you can highlight numbers in the settings page and change them by typing)
 ![menu showcase](demo_images/menu_showcase.png)
 
+## Give me suggestions! 
+I'm still working on this project, and I'd be very happy to hear your thoughts! Send me a comment at my [itch page](https://rota-fortunae.itch.io/pomodoro-fishing) or osint me i guess
+
+## Known bugs:
+ - bobber doesn't touch the water sometimes
+ - Timer needs an outline to be more readable 
+
 ## Planned features:
 
 - sell fish for coins, use coins to buy cosmetics
@@ -45,8 +52,4 @@ Switch menu pages by clicking the tabs on the right. (hint: you can highlight nu
     - which fish are displayed
     - water color
     - tank decor/frame
-
-## Give me suggestions! 
-I'm still working on this project, and I'd be very happy to hear your thoughts! Send me a comment at my [itch page](https://rota-fortunae.itch.io/pomodoro-fishing) or osint me i guess
-
 

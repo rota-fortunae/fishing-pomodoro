@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br71mi6glvvyc"
-path="res://.godot/imported/fishing_screen.png-75cc055e0a9fa6c51bc835e4e1874cb8.ctex"
+uid="uid://yootewa4ddyn"
+path="res://.godot/imported/itch_background.png-797e4acba2accb882e388eb6af95f014.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/fish/fishing_screen.png"
-dest_files=["res://.godot/imported/fishing_screen.png-75cc055e0a9fa6c51bc835e4e1874cb8.ctex"]
+source_file="res://demo_images/itch_background.png"
+dest_files=["res://.godot/imported/itch_background.png-797e4acba2accb882e388eb6af95f014.ctex"]
 
 [params]
 
