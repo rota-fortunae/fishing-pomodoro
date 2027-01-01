@@ -225,11 +225,13 @@ func caught_fish(fish: String, new_fish: bool):
 func switch_to_aquarium(PomodoroTimer: Control):
 	#print("aquariuming")
 	settings_menu.visible = false
+	pomodoro_timer.change_outline_color(false)
 	get_tree().change_scene_to_file("res://aquarium/Aquarium.tscn")
 
 
 func switch_to_fishing(PomodoroTimer: Control):
 	#print("fishinging")
+	pomodoro_timer.change_outline_color(true)
 	get_tree().change_scene_to_file("res://fishing/fishing.tscn")
 
 func sell_one_fish():

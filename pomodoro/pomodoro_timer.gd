@@ -67,3 +67,9 @@ func _on_timer_timeout() -> void:
 			timer.wait_time = Globals.timer_settings["short_break"] * 60
 			$Label.text = "%02d:%02d" % [Globals.timer_settings["short_break"], 00]
 			
+func change_outline_color(light):
+	if light:
+		$Label.label_settings.outline_color = Color("#5ec1ff")
+	else:
+		$Label.label_settings.outline_color = Color("#584c84")
+			

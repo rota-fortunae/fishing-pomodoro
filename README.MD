@@ -37,9 +37,8 @@ Switch menu pages by clicking the tabs on the right. (hint: you can highlight nu
 I'm still working on this project, and I'd be very happy to hear your thoughts! Send me a comment at my [itch page](https://rota-fortunae.itch.io/pomodoro-fishing) or osint me i guess
 
 ## Known bugs:
- - bobber doesn't touch the water sometimes
- - Timer needs an outline to be more readable 
-
+ - none for now~
+ 
 ## Planned features:
 
 - sell fish for coins, use coins to buy cosmetics

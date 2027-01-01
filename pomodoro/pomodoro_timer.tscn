@@ -9,10 +9,15 @@
 [sub_resource type="LabelSettings" id="LabelSettings_q4hfg"]
 font = ExtResource("1_8ca6k")
 font_size = 64
+outline_size = 2
+outline_color = Color(0.34509805, 0.29803923, 0.5176471, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a33j8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ip871"]
 font = ExtResource("1_8ca6k")
 font_size = 22
+outline_color = Color(0.34509805, 0.29803923, 0.5176471, 1)
 
 [node name="PomodoroTimer" type="Control" unique_id=153619475]
 layout_mode = 3
@@ -36,6 +41,7 @@ text = "67:67"
 label_settings = SubResource("LabelSettings_q4hfg")
 
 [node name="Play" type="TextureButton" parent="." unique_id=1633183357]
+material = SubResource("ShaderMaterial_a33j8")
 use_parent_material = true
 layout_mode = 0
 offset_left = -94.0

@@ -32,7 +32,7 @@ func cast_animation():
 	var bobber_tween = create_tween()
 	print("asdflkhasdlf")
 	bobber_tween.set_ease(Tween.EASE_IN)
-	var final_position = Vector2(get_viewport().get_visible_rect().size.x*0.8,get_viewport().get_visible_rect().size.y-20)
+	var final_position = Vector2(get_viewport().get_visible_rect().size.x*0.8,get_viewport().get_visible_rect().size.y-16)
 	bobber_tween.tween_property($Bobber, "position", final_position, 0.4)
 		
 func reel_in_animation():
